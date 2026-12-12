@@ -1,0 +1,45 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Users, X } from "lucide-react";
+import { roles, people } from "@/lib/data";
+import { useRole } from "@/lib/role";
+import { Avatar, cx } from "./ui";
+
+const home = { admin: "/admin", portal: "/portal", partner: "/partner" } as const;
+
+export function RoleSwitcher() {
+  const { role, setRole, def, person } = useRole();
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  return (
+    <div className="fixed left-3 bottom-24 lg:bottom-4 z-[70] print:hidden">
+      {open && (
+        <div role="dialog" aria-label="Switch prototype role" className="mb-2 w-72 rounded-2xl bg-white border border-line shadow-[0_20px_48px_rgba(16,24,40,.22)] overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-tint-2">
+            <div><p className="text-sm font-semibold">View the prototype as</p><p className="text-xs text-muted">Prototype only. Not in the real app.</p></div>
+            <button aria-label="Close" onClick={() => setOpen(false)} className="p-1 text-muted"><X className="size-4" /></button>
+          </div>
+          {(["Staff", "Client", "Partner"] as const).map((g) => (
+            <div key={g} className="py-1">
+              <p className="px-4 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-[.08em] text-faint">{g}</p>
+              {roles.filter((r) => r.group === g).map((r) => {
+                const p = people[r.personId];
+                return (
+                  <button key={r.key} onClick={() => { setRole(r.key); setOpen(false); router.push(home[r.area]); }}
+                    className={cx("w-full flex items-center gap-3 px-4 py-2 text-left hover:bg-soft", r.key === role && "bg-tint")}>
+                    <Avatar name={p.name} color={p.color} size={26} />
+                    <span className="flex-1"><span className="block text-sm font-semibold">{p.name}</span><span className="text-xs text-muted">{r.label}</span></span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
+      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 h-10 pl-2 pr-3.5 rounded-full bg-ink text-white text-[13px] font-semibold shadow-lg">
+        <Users className="size-4 ml-1" /> {person.name.split(" ")[0]} · {def.label}
+      </button>
+    </div>
+  );
+}

@@ -1,0 +1,8 @@
+# 03 · Mock data, services and roles
+
+1. **Types** in `/lib/types.ts` matching the PRD data model: Organisation, Application (stage, regulator, structure, package, case manager, partner, dates), Person and Membership (client roles Owner, Contributor, Trustee, Viewer), StaffUser (Super Admin, Case Officer, Compliance Manager, Finance), Task, Document (with restricted ID flag), Message and Thread (including internal notes), Quote, Invoice, Payment, Subscription, Partner, Referral, Commission, Enquiry, Consultation, RegulatorQuery, AuditEvent, AssistDraft and AssistAction.
+2. **Mock data** in `/lib/mock`, using the sample people and charities from the designs (Northside Community Food Bank with Amina Khan, Daniel Okafor, Grace Ali, Peter Shaw, Yusuf Patel; Kirkstall Youth Trust with Hannah Price; Highland Hospice Friends; Al-Noor Education Trust; staff Harun, Sarah Ahmed, Tom Reid, James Lee; partner Leeds Community Accountants with Joseph Kerr, CVS West Yorkshire).
+3. **Services** behind interfaces in `/lib/services` (ApplicationService, DeskService, DocumentService, MessageService, PaymentService, PartnerService, EnquiryService, AssistService), each with a mock implementation. Screens only talk to services, never to mock files, so Phase 5 can swap in Supabase.
+4. **Role switcher:** a small floating control (prototype only) to switch between Super Admin, Case Officer, Compliance, Finance, client Owner, Contributor, Trustee, Viewer and Partner. It sets the current user, redirects to the right My desk, and every screen respects the permissions table in `CLAUDE.md` section 3.
+
+Stop for review.
