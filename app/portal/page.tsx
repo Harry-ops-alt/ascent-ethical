@@ -80,7 +80,7 @@ function TrusteeDesk() {
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <div className="px-5 py-4"><h2 className="text-[17px] font-semibold">Your trustee checklist</h2><p className="text-[13px] text-muted">3 of 4 done · about 2 minutes left</p></div>
-            <Checklist items={[{ label: "Your details", done: true }, { label: "Eligibility question", done: true }, { label: "Photo ID", done: true }, { label: "Sign your declaration", done: false, href: "/invite/yusuf/trustee?step=3" }]} />
+            <Checklist items={[{ label: "Your details", done: true }, { label: "Eligibility question", done: true }, { label: "Photo ID", done: true }, { label: "Sign your declaration", done: false, href: "/invite/yusuf/trustee" }]} />
           </section>
           <section className="bg-white border border-line rounded-card shadow-card p-5 flex flex-col gap-2.5">
             <h2 className="text-[17px] font-semibold">How the charity is doing</h2>
