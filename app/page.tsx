@@ -135,7 +135,7 @@ export default function Landing() {
         {/* How we work */}
         <Section id="how">
           <div className="flex flex-col gap-3"><Eyebrow>How we work</Eyebrow><H2>From first consultation to charity number, together</H2></div>
-          <ol className="grid lg:grid-cols-5 gap-6">
+          <ol className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-5 gap-6">
             {steps.map(([t, d], i) => (
               <li key={t} className="flex lg:flex-col gap-4">
                 <span className={`size-11 flex-none rounded-full flex items-center justify-center font-semibold text-white ${i === 4 ? "bg-ok" : "bg-navy"}`}>0{i + 1}</span>
@@ -158,7 +158,7 @@ export default function Landing() {
         {/* Services */}
         <Section id="services">
           <div className="max-w-[760px] flex flex-col gap-4"><Eyebrow>Beyond registration</Eyebrow><H2>Registered and ready to make a difference</H2><p className="text-[17px] text-muted">Registration is just the beginning. When you&apos;re ready, we&apos;ll take the admin off your plate so you can focus on the people you serve.</p></div>
-          <div className="grid lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-3 gap-4">
             {[["Get registered", "Charity registration", ["CIO, SCIO, charitable company, trust or association", "Charity Commission, OSCR or CCNI", "Governing document drafted for you", "Trustee checks and online signing", "Companies House where needed"]], ["Get set up", "Ready to operate", ["Gift Aid set-up and your first claim", "Bank accounts opened", "Microsoft 365, SharePoint and email", "Expense Plus finance tool", "Your full set of policies"]], ["Stay on track", "Ongoing support", ["Finance management", "Programmes Officer services", "Compliance checks on activities", "Regulator correspondence and returns", "Day-to-day operations"]]].map(([e, t, items]) => (
               <div key={t as string} className="border border-[#D9DCE5] rounded p-6 flex flex-col gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.14em] text-coral-ink">{e as string}</p><h3 className="text-xl font-semibold text-navy mt-1">{t as string}</h3></div><TickList items={items as string[]} /></div>
             ))}

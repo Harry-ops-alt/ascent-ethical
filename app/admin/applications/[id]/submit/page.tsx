@@ -6,7 +6,7 @@ import { Button, Field, Input, Panel, Tick } from "@/components/ui";
 export default function Submit() {
   const [done, setDone] = useState(false);
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+    <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
       <div className="flex flex-col gap-5">
         <Panel title="Everything is ready" bodyClass="!gap-0 !py-1">
           {[["Compliance sign-off", "James Lee · 27 Nov"], ["Constitution approved by client", "Amina Khan · 25 Nov"], ["All 4 trustee declarations signed", "22 Nov"], ["Second payment received", "£700 · 27 Nov"], ["Charity name still available", "checked just now"]].map(([a, b], i) => <div key={a} className={`flex items-center gap-3 py-3 ${i ? "border-t border-line" : ""}`}><Tick size={20} /><span className="flex-1 text-[15px]">{a}</span><span className="text-[13px] text-faint">{b}</span></div>)}

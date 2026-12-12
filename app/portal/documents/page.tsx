@@ -34,7 +34,7 @@ export default function Documents() {
       {!viewer && (uploaded
         ? <Alert tone="ok" title="Grant-letter.pdf uploaded. Thank you!">Sarah will check it today.</Alert>
         : <Alert tone="warn" title="1 document needed from you" action={<Button variant="primary" onClick={() => setUploaded(true)}>Upload now</Button>}>Leeds Foundation grant letter · due Friday</Alert>)}
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_280px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <Group title="Your application" sub="What we'll send to the Charity Commission." rows={[
             { icon: FileText, name: "Your constitution", meta: "PDF · approved by you on 25 Nov", status: "Approved", tone: "ok", action: "Download" },

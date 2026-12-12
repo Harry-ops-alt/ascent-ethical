@@ -17,7 +17,7 @@ export default function Review() {
     <>
       <PageHead title="Check your answers" sub="Part 5 of 5 · nearly there!" />
       <SegmentBar steps={["Your charity", "Purpose", "Money", "Trustees", "Review"]} current={4} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
         <div className="flex flex-col gap-4">
           {sections.map(([t, rows, tip]) => (
             <section key={t} className="bg-white border border-line rounded-card shadow-card overflow-hidden">

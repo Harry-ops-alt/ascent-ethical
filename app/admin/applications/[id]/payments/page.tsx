@@ -11,7 +11,7 @@ export default function Payments() {
       <div className="flex flex-wrap justify-between items-end gap-3"><div><h2 className="text-lg font-semibold">Payments</h2><p className="text-sm text-muted">Fixed fee, no surprises. Everything here is synced from Stripe.</p></div><div className="flex gap-2"><Button onClick={() => { setOpen(true); setDone(""); }}>Take a payment</Button><Button variant="primary">New invoice</Button></div></div>
       {done && <p role="status" className="rounded-card bg-ok-bg text-ok px-4 py-3 text-sm font-semibold">✓ {done}</p>}
       <StatStrip items={[{ label: "Fixed fee", value: "£2,000", sub: "Gold package" }, { label: "Paid", value: "£600", tone: "#1E7A4F", sub: "30% of fee" }, { label: "Outstanding", value: "£1,400", sub: "2 instalments" }, { label: "Next payment", value: "1 Jan", sub: "£700 · Direct Debit" }]} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <Panel title="Payment plan" action="Change plan">
             {([["Deposit", "£600", "2 Nov", "Paid", "ok"], ["Instalment 2", "£700", "At compliance sign-off", "Scheduled", "info"], ["Final payment", "£700", "On submission", "Upcoming", "mute"]] as const).map(([a, b, d, s, k]) => (

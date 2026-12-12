@@ -114,7 +114,8 @@ const clientAll: (NavItem & { roles?: string[]; tab?: boolean; extra?: boolean }
 
 export function ClientShell({ children, title }: { children: ReactNode; title?: string }) {
   const path = usePathname();
-  const { role, person } = useRole();
+  const { role: rawRole, person } = useRole();
+  const role = ["owner", "contributor", "trustee", "viewer"].includes(rawRole) ? rawRole : "owner";
   const [open, setOpen] = useState(false);
   const items = clientAll.filter((i) => !i.roles || i.roles.includes(role));
   const tabs = items.filter((i) => i.tab).slice(0, 4);

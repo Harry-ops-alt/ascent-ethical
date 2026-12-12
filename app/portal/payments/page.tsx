@@ -6,7 +6,7 @@ export default function Payments() {
     <>
       <PageHead title="Payments" sub="Fixed prices, no surprises. Every receipt in one place." />
       <StatStrip items={[{ label: "Registration", value: "Paid", tone: "#1E7A4F", sub: "£2,000 in full" }, { label: "Next payment", value: "£60", sub: "1 Jan · Finance management" }, { label: "Saved with your discount", value: "£220", sub: "25% client offer" }]} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <Panel title="Registration · £2,000 fixed">
             {[["Deposit", "£600", "2 Nov"], ["Compliance sign-off", "£700", "16 Nov"], ["Submission", "£700", "18 Nov"]].map(([a, b, d]) => <div key={a} className="flex items-center gap-3 text-sm"><Tick /><span className="flex-1">{a}</span><span className="text-faint">{d}</span><strong className="tabular">{b}</strong></div>)}

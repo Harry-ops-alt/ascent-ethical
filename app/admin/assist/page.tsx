@@ -71,7 +71,7 @@ export default function AssistWorkspace() {
         <div><h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em]">Assist</h1><p className="text-[15px] text-muted">Ask for what you need. Assist plans it, drafts it on the canvas, and asks before it acts.</p></div>
         <div role="tablist" className="lg:hidden inline-flex p-[3px] bg-[#EEF0F4] rounded-lg">{(["chat", "canvas"] as const).map((p) => <button key={p} role="tab" aria-selected={pane === p} onClick={() => setPane(p)} className={cx("px-4 py-1.5 rounded-md text-[13px] font-semibold capitalize", pane === p ? "bg-white shadow-card" : "text-muted")}>{p}</button>)}</div>
       </div>
-      <div className="grid lg:grid-cols-[230px_minmax(0,1fr)_minmax(0,1.05fr)] gap-4 items-stretch lg:min-h-[760px]">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[230px_minmax(0,1fr)_minmax(0,1.05fr)] gap-4 items-stretch lg:min-h-[760px]">
         <aside className="hidden lg:flex flex-col bg-white border border-line rounded-card shadow-card overflow-hidden">
           <div className="p-3.5"><Button variant="primary" full onClick={() => setThread("setup")}>+ New chat</Button></div>
           <p className="mx-4 mt-1 mb-1 text-[11px] font-semibold uppercase tracking-[.08em] text-faint">Today</p>

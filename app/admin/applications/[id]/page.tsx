@@ -19,7 +19,7 @@ export default async function Overview({ params }: { params: Promise<{ id: strin
     [FileText, "#4B5065", `${app.lead} (client)`, "uploaded 4 trustee declarations", "21 November", ""],
   ] as const;
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+    <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
       <div className="flex flex-col gap-5">
         <Panel title="Open tasks · 3" action="+ Add task" bodyClass="!py-1 !gap-0">
           {[["Confirm opening hours for the public benefit statement", "Waiting on client · asked 20 Nov", "Due Fri", "warn", app.lead, "#C2410C"], ["Compliance sign-off", "Compliance Manager", "Due Thu", "info", "James Lee", "#1E7A4F"], ["Prepare submission pack", "After sign-off", "28 Nov", "mute", cm.name, cm.color]].map(([t, w, d, k, o, c], i) => (
@@ -68,7 +68,7 @@ export default async function Overview({ params }: { params: Promise<{ id: strin
 function Early() {
   const steps: [string, string, "ok" | "open" | "todo"][] = [["Quote and invite sent", "Today, 15:02 · email and text", "ok"], ["Opened", "Today, 15:20 · on iPhone", "ok"], ["Joined the portal", "Today, 15:21", "ok"], ["Deposit paid", "Waiting · quote valid until 26 Dec", "open"], ["First steps started", "After payment", "todo"]];
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+    <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
       <div className="flex flex-col gap-5">
         <Panel title="Getting Hannah started">
           <ol>

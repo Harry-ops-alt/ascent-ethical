@@ -9,7 +9,7 @@ export default function SendQuote() {
     <>
       <div><h2 className="text-lg font-semibold">Send quote and portal invite</h2><p className="text-sm text-muted">One email does both. Hannah clicks once, sees the quote, and can pay the deposit.</p></div>
       {sent && <p role="status" className="rounded-card bg-ok-bg text-ok px-4 py-3 text-sm font-semibold">✓ Sent to Hannah by email and text. We&apos;ll remind her in 3 days if she hasn&apos;t opened it.</p>}
-      <div className="grid lg:grid-cols-2 gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card p-5 sm:p-6 flex flex-col gap-4">
           <Field label="To"><Input defaultValue="Hannah Price <hannah@kirkstallyouth.org>" /></Field>
           <Field label="Subject"><Input defaultValue="Your quote to register Kirkstall Youth Trust" /></Field>

@@ -14,9 +14,9 @@ export default function Drafting() {
     <>
       <div className="flex flex-wrap justify-between items-center gap-3">
         <div role="tablist" className="inline-flex p-[3px] bg-[#EEF0F4] rounded-[10px] text-sm font-semibold">{["Constitution", "Application form", "Cover letter"].map((t, i) => <span key={t} role="tab" aria-selected={i === 0} className={cx("px-3.5 py-1.5 rounded-lg", i === 0 ? "bg-white shadow-card" : "text-muted")}>{t}</span>)}</div>
-        <div className="flex items-center gap-2"><span className="text-[13px] text-muted">2 of 11 clauses need review</span><Button>Preview as client</Button><Button variant="primary" onClick={() => setSent(true)}>{sent ? "Sent to Amina ✓" : "Send to Amina to approve"}</Button></div>
+        <div className="flex flex-wrap items-center gap-2"><span className="text-[13px] text-muted">2 of 11 clauses need review</span><Button>Preview as client</Button><Button variant="primary" onClick={() => setSent(true)}>{sent ? "Sent to Amina ✓" : "Send to Amina to approve"}</Button></div>
       </div>
-      <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_300px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[220px_minmax(0,1fr)_300px] gap-5 items-start">
         <nav aria-label="Clauses" className="hidden lg:flex flex-col gap-0.5 bg-white border border-line rounded-card shadow-card p-2 sticky top-6">
           <p className="mx-2.5 my-1.5 text-xs font-semibold uppercase tracking-[.08em] text-faint">Constitution</p>
           {clauses.map(([t, c], i) => <a key={t} href="#" className={cx("flex gap-2 items-center px-2.5 py-1.5 rounded-lg text-sm", i === 2 ? "bg-tint text-navy font-semibold" : "")}><span className="size-2 rounded-full flex-none" style={{ background: i === 2 && accepted ? "#1E7A4F" : c }} />{t}</a>)}

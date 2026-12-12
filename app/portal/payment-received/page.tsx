@@ -11,7 +11,7 @@ export default function PaymentReceived() {
         <p className="text-muted max-w-md">Thank you, Amina. Northside Community Food Bank is officially on its way to becoming a charity. We&apos;ve emailed your receipt.</p>
         <div className="flex flex-wrap gap-2 justify-center mt-1"><Button variant="primary" href="/portal/welcome">Start your first step →</Button><Button href="/portal">Go to My desk</Button></div>
       </section>
-      <div className="grid lg:grid-cols-2 gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5 items-start">
         <Panel title="What happens now">
           <ol className="flex flex-col gap-3.5">
             {[["Tell us about your charity", "About 10 minutes, right now if you like"], ["Sarah calls you within a day", "To say hello and plan the next few weeks"], ["Invite your trustees", "They each get a short checklist"]].map(([a, b], i) => (

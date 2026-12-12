@@ -27,7 +27,7 @@ function QA({ q, a, meta, flag, ai, edited }: { q: string; a: string; meta: stri
 }
 export default function Intake() {
   return (
-    <div className="grid lg:grid-cols-[240px_minmax(0,1fr)] gap-5 items-start">
+    <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[240px_minmax(0,1fr)] gap-5 items-start">
       <nav aria-label="Sections" className="hidden lg:flex flex-col gap-0.5 bg-white border border-line rounded-card shadow-card p-2 sticky top-6">
         {secs.map(([t, ok], i) => <a key={t} href="#" className={cx("flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm", i === 2 ? "bg-tint text-navy font-semibold" : "font-medium")}><Dot ok={ok} />{t}</a>)}
         <p className="mx-2.5 mt-2 pt-2.5 border-t border-line text-xs text-muted">Submitted by Amina Khan<br />4 Nov · 38 answers</p>

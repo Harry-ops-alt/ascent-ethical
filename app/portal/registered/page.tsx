@@ -20,7 +20,7 @@ export default function Registered() {
         <div className="mt-2 px-6 py-3.5 rounded-xl bg-white/10 border border-white/20"><p className="text-xs uppercase tracking-[.08em] text-[#CFCDE4]">Charity number</p><p className="text-[32px] font-semibold tracking-wider tabular">1209876</p></div>
         <div className="flex flex-wrap justify-center gap-2 mt-1"><Button variant="white"><Download className="size-4" />Download certificate</Button><button className="h-10 px-4 rounded-[10px] border border-white/40 font-semibold text-sm">Share the news</button></div>
       </section>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
         <Panel title="Your first-month checklist" bodyClass="!gap-0 !py-1">
           {todo.map(([a, b, d, t, k], i) => (
             <div key={a} className={`flex items-center gap-3.5 py-3 ${i ? "border-t border-line" : ""}`}>{d ? <Tick /> : <OpenDot />}<div className="flex-1"><p className="font-semibold text-[15px]">{a}</p><p className="text-[13px] text-muted">{b}</p></div>{t && <span className="hidden sm:inline"><Chip tone={k}>{t}</Chip></span>}</div>

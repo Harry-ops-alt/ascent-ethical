@@ -29,7 +29,7 @@ function OwnerDesk() {
           Sarah has drafted a reply to the <strong>Commission&apos;s question</strong> about your opening hours. It just needs your OK. Everything else is on track.
         </Brief>
       )}
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           {!viewer && (
             <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
@@ -76,7 +76,7 @@ function TrusteeDesk() {
   return (
     <>
       <Greeting name="Yusuf" search={false} sub="One thing left: sign your declaration." />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <div className="px-5 py-4"><h2 className="text-[17px] font-semibold">Your trustee checklist</h2><p className="text-[13px] text-muted">3 of 4 done · about 2 minutes left</p></div>

@@ -12,7 +12,7 @@ export default function Enquiries() {
     <>
       <PageHead title="Enquiries" sub="People who've asked about registering. Reply fast: half become clients." actions={<><Button>Log a phone call</Button><Button variant="primary">+ New enquiry</Button></>} />
       <StatStrip items={[{ label: "New this week", value: "9" }, { label: "Consultations booked", value: "4" }, { label: "Became clients", value: "46%", tone: "#1E7A4F" }, { label: "Avg. first reply", value: "2 h" }]} />
-      <div className="grid lg:grid-cols-[340px_minmax(0,1fr)] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[340px_minmax(0,1fr)] gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
           <div className="p-3.5"><label className="flex items-center gap-2 h-9 px-2.5 rounded-lg border border-line"><Search className="size-4 text-faint" /><input aria-label="Search enquiries" placeholder="Search enquiries" className="flex-1 outline-none text-sm" /></label></div>
           {list.map((x) => (

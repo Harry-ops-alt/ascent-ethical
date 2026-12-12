@@ -16,7 +16,7 @@ export default function Application() {
     <>
       <PageHead title="Tell us about your charity" sub="Part 2 of 5 · about 6 minutes left" actions={readOnly ? <Chip tone="mute">View only</Chip> : undefined} />
       <SegmentBar steps={["Your charity", "Purpose", "Money", "Trustees", "Review"]} current={1} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
         <div className="flex flex-col gap-4">
           <section className="bg-white border border-line rounded-card shadow-card p-5 sm:p-6 flex flex-col gap-7">
             <fieldset className="flex flex-col gap-2.5" disabled={readOnly}>

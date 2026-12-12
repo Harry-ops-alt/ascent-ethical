@@ -10,7 +10,7 @@ export default function Account() {
   return (
     <>
       <PageHead title="Your account" sub="Your details, who can see your charity's portal, and how we contact you." />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <Panel title="Your details" bodyClass="!gap-0 !py-1"><Row k="Name" v="Amina Khan" /><Row k="Email" v="amina@northsidefoodbank.org" /><Row k="Phone" v="07700 900 418" /><Row k="Role" v="Chair and lead contact" edit={false} /></Panel>
           <Panel title="Your charity" bodyClass="!gap-0 !py-1"><Row k="Name" v="Northside Community Food Bank" /><Row k="Structure" v="CIO (Foundation)" edit={false} /><Row k="Address" v="14 Carr Lane, Leeds LS7 3BJ" /></Panel>

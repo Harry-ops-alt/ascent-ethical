@@ -9,7 +9,7 @@ export default function Welcome() {
       <NavyHero pill="Payment received · welcome aboard" title="Welcome, Amina. Let's get Northside registered.">
         <p className="text-[#CFCDE4] max-w-xl">You&apos;ve done the hard part by deciding. From here, we do the heavy lifting and tell you exactly what we need, when we need it.</p>
       </NavyHero>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <div className="flex justify-between items-center px-5 py-4"><h2 className="text-[17px] font-semibold">Your first 3 steps</h2><span className="text-[13px] text-muted">0 of 3 done</span></div>

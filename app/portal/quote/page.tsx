@@ -19,7 +19,7 @@ export default function Quote() {
   return (
     <>
       <PageHead title="Your fixed-price quote" sub="Quote Q-0142 · valid until 10 December" actions={<Chip>Prepared by Sarah Ahmed</Chip>} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card p-6 flex flex-col gap-4">
             <div className="flex flex-wrap justify-between gap-3"><div><p className="text-[13px] text-muted">Charity registration</p><p className="text-lg font-semibold">CIO (Foundation) with the Charity Commission</p></div><p className="text-[28px] font-semibold tracking-[-0.02em] tabular">&pound;2,000</p></div>

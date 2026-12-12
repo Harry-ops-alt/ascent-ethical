@@ -21,7 +21,7 @@ export default function Messages() {
   return (
     <>
       <PageHead title="Messages" sub="Talk to the people working on your charity." />
-      <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[300px_minmax(0,1fr)] gap-5 items-start">
         <section className="hidden lg:block bg-white border border-line rounded-card shadow-card overflow-hidden">
           <h2 className="px-4 py-3.5 text-[15px] font-semibold">Conversations</h2>
           {[["Your application", "Sarah: The Commission asked one quick…", "10:42", "Sarah Ahmed", "#6D5BD0", true], ["Bank account set-up", "You: Thanks, that's all signed.", "Mon", "Tom Reid", "#2F6FDB", false], ["Gift Aid", "Priya: We'll start once you're…", "12 Nov", "Priya Shah", "#0F766E", false]].map(([t, m, w, p, c, u], i) => (

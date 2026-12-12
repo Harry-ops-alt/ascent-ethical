@@ -5,7 +5,7 @@ export default function Finance() {
     <>
       <PageHead title="Finance" sub="Money in, money owed, and partner commission, in one place." actions={<><Button>Export CSV</Button><Button>Open in Stripe</Button><Button variant="primary">New invoice</Button></>} />
       <StatStrip items={[{ label: "Collected this month", value: "£18,420", sub: "+12% on November" }, { label: "Outstanding", value: "£3,150", sub: "7 invoices" }, { label: "Failed payments", value: "2", tone: "#B42318", sub: "£1,400 to retry" }, { label: "Subscriptions", value: "£2,960", sub: "37 active" }, { label: "Commission due", value: "£1,284", sub: "Pays out 1 Jan" }]} />
-      <div className="grid xl:grid-cols-[2fr_1fr] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 xl:grid-cols-[2fr_1fr] gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
           <h2 className="px-5 py-4 text-[15px] font-semibold">Invoices</h2>
           <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="bg-[#FAFAFC]"><tr>{["Invoice", "Client", "Item", "Amount", "Status", "Due"].map((h, i) => <th key={h} scope="col" className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-[.04em] text-muted ${i === 3 ? "text-right" : "text-left"}`}>{h}</th>)}</tr></thead><tbody>

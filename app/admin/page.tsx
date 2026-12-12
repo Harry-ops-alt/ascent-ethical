@@ -20,7 +20,7 @@ function CaseOfficerDesk() {
         Overnight, <strong>Grace Ali</strong> uploaded her passport and Assist checked it: all clear. The Commission asked Northside a question (due 10 Dec). Start with <strong>Highland Hospice</strong>: it&apos;s 1 day past its service level.
       </Brief>
       <StatStrip items={[{ label: "On time this month", value: "94%", tone: "#1E7A4F" }, { label: "Applications I own", value: "11" }, { label: "Due this week", value: "8" }, { label: "Waiting on clients", value: "4", tone: "#8A5A00" }]} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <DoNow items={[
             { title: "Fix financial projections", context: "Highland Hospice Friends", why: "1 day past service level", chip: ["Overdue", "bad"], action: "Open", href: "/admin/applications/app-0139", primary: true },
@@ -57,7 +57,7 @@ function LeadDesk() {
         A good week: <strong>5 charities registered</strong> and revenue is up 12%. Tom is at 90% capacity, so Assist suggests moving one application to Sarah. Highland Hospice is the one to watch.
       </Brief>
       <StatStrip items={[{ label: "Revenue this month", value: "£18,420" }, { label: "New enquiries", value: "9" }, { label: "Enquiry to client", value: "46%", tone: "#1E7A4F" }, { label: "Registered this month", value: "5", tone: "#1E7A4F" }]} />
-      <div className="grid lg:grid-cols-2 gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5 items-start">
         <div className="flex flex-col gap-5" id="approvals">
           <Panel title="Only you can approve">
             {[["Refund request · St Anne’s Pantry", "£2,400 · Finance recommends partial"], ["Approve new partner · Ahmed & Co Accountants", "15% · bank details verified"], ["Partner payouts for 1 Dec", "3 partners · £1,284"]].map(([t, s]) => (

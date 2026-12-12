@@ -12,7 +12,7 @@ export default function AssistSettings() {
       <Crumbs items={[{ label: "Settings", href: "/admin/settings" }, { label: "Assist (AI)" }]} />
       <PageHead title="Assist (AI)" sub="Choose what Assist prepares for your team and what it can do on its own." />
       <StatStrip items={[{ label: "Hours saved this month", value: "46 h", tone: "#1E7A4F" }, { label: "Drafts approved unedited", value: "71%" }, { label: "Avg. enquiry to quote", value: "1.4 days" }, { label: "Cost this month", value: "£38", sub: "of £150 cap" }]} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
           <div className="px-5 py-4"><h2 className="text-[17px] font-semibold">What Assist can do</h2><p className="text-[13px] text-muted">Suggest = prepares, a person approves. Automatic = does it, anyone can undo. Anything to a regulator always needs a person.</p></div>
           <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="bg-[#FAFAFC]"><tr><th scope="col" className="text-left px-5 py-2.5 text-xs text-muted">Job</th><th scope="col" className="text-left px-5 py-2.5 text-xs text-muted">Level</th><th scope="col" className="text-right px-5 py-2.5 text-xs text-muted">Uses this month</th></tr></thead><tbody>

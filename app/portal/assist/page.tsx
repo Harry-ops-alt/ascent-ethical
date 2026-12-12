@@ -22,7 +22,7 @@ export default function AskAssist() {
   return (
     <>
       <PageHead title="Ask Assist" sub="Quick answers and small jobs, any time. Sarah still looks after your application." />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden flex flex-col">
           <div className="flex justify-between items-center px-4 py-3 border-b border-line"><Tag /><Link href="/portal/messages" className="text-[13px] font-semibold text-navy">Talk to Sarah instead</Link></div>
           <div className="px-4 py-5 flex flex-col gap-5 text-[15px] leading-[23px]">

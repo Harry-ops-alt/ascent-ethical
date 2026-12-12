@@ -24,7 +24,7 @@ export default function Compliance() {
   return (
     <>
       <PageHead title="Compliance review" sub="Second pair of eyes before anything reaches a regulator." actions={<><Chip>Avg. review time 6h</Chip><Chip tone="bad" dot>1 overdue</Chip></>} />
-      <div className="grid xl:grid-cols-[300px_minmax(0,1fr)_280px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 xl:grid-cols-[300px_minmax(0,1fr)_280px] gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
           <div className="px-4 py-3.5 flex justify-between"><h2 className="text-[15px] font-semibold">Queue <span className="text-faint font-medium">3</span></h2><span className="text-xs text-muted">Oldest first</span></div>
           {[["Northside Community Food Bank", "CIO · Charity Commission", "Sarah Ahmed", "#6D5BD0", "Due tomorrow", "warn", passed, true], ["Highland Hospice Friends", "SCIO · OSCR", "Tom Reid", "#2F6FDB", "Overdue 1 day", "bad", 2, false], ["Kinship Carers Network", "Company · Charity Commission", "Sarah Ahmed", "#6D5BD0", "Due in 3 days", "mute", 0, false]].map(([o, m, w, c, d, k, a, s]) => (

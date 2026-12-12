@@ -21,12 +21,12 @@ export default function PartnerDesk() {
       </Brief>
       <section className="rounded-card bg-navy text-white p-5 flex flex-wrap items-center gap-5">
         <div className="flex-[1_1_260px]"><p className="font-semibold">Your referral link</p><p className="text-sm text-[#CFCDE4]">Anyone who books through it is linked to you for 90 days.</p></div>
-        <div className="flex-[1_1_380px] flex items-center gap-2 rounded-[10px] bg-white/10 border border-white/20 p-1.5 pl-3.5">
+        <div className="flex-[1_1_260px] min-w-0 flex items-center gap-2 rounded-[10px] bg-white/10 border border-white/20 p-1.5 pl-3.5">
           <code className="flex-1 truncate font-mono text-sm">ascentethical.co.uk/?ref=LCA-2291</code>
           <button onClick={() => { setCopied(true); try { navigator.clipboard.writeText("https://ascentethical.co.uk/?ref=LCA-2291"); } catch {} }} className="h-[34px] px-3.5 rounded-lg bg-white text-navy text-sm font-semibold">{copied ? "Copied" : "Copy link"}</button>
         </div>
       </section>
-      <div className="grid lg:grid-cols-[2fr_1fr] gap-5">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[2fr_1fr] gap-5">
         <section className="bg-white border border-line rounded-card shadow-card p-5 flex flex-col gap-1.5">
           <div className="flex flex-wrap justify-between items-start gap-3"><div><p className="text-[13px] text-muted">Earned this year</p><p className="text-4xl font-semibold tracking-[-0.02em] tabular">&pound;2,100</p><Chip tone="ok">+31% vs last 6 months</Chip></div></div>
           <svg viewBox={`0 -10 ${W} ${H + 30}`} width="100%" height="180" preserveAspectRatio="none" role="img" aria-label="Commission earned per month, July £120 to December £510">
@@ -42,7 +42,7 @@ export default function PartnerDesk() {
           <div className="flex flex-col gap-2.5 text-sm border-t border-line pt-3.5"><div className="flex justify-between"><span className="text-muted">Pending (client not yet paid)</span><strong className="tabular">&pound;510</strong></div><div className="flex justify-between"><span className="text-muted">Paid to date</span><strong className="tabular">&pound;1,200</strong></div></div>
         </section>
       </div>
-      <div className="grid lg:grid-cols-[2fr_1fr] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[2fr_1fr] gap-5 items-start">
         <section id="referrals" className="bg-white border border-line rounded-card shadow-card overflow-hidden">
           <div className="flex justify-between items-center px-5 py-4"><h2 className="text-[15px] font-semibold">Referrals</h2><button className="text-[13px] font-semibold text-navy">Export</button></div>
           <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="bg-[#FAFAFC]"><tr>{["Charity", "Stage", "Commission", "Earned so far"].map((h, i) => <th key={h} scope="col" className={`px-5 py-2.5 text-xs font-semibold uppercase tracking-[.04em] text-muted ${i > 1 ? "text-right" : "text-left"}`}>{h}</th>)}</tr></thead><tbody>

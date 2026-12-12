@@ -11,7 +11,7 @@ export default function Quotes() {
   return (
     <>
       <PageHead title="Quote builder" sub="Q-0163 · Kirkstall Youth Trust · draft" actions={<><Button>Preview as client</Button><Button variant="primary" href="/admin/applications/app-0163/send-quote">Send quote</Button></>} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
           <h2 className="px-5 py-4 text-[15px] font-semibold border-b border-line">Line items</h2>
           {lines.map(([n, p], i) => (

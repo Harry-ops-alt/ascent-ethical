@@ -17,7 +17,7 @@ export default function Constitution() {
   return (
     <>
       <PageHead title="Check your constitution" sub="This is your charity's rulebook. Sarah has written it from your answers." actions={<Chip tone={done === "approved" ? "ok" : "warn"} dot>{done === "approved" ? "Approved" : "Waiting for your approval"}</Chip>} />
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <div className="flex flex-wrap justify-between items-center gap-3 px-5 py-3.5"><div><h2 className="text-[17px] font-semibold">Your constitution</h2><p className="text-[13px] text-muted">Version 3 · based on the Commission&apos;s Foundation model · 14 pages</p></div><Button size="sm"><Download className="size-4" />PDF</Button></div>

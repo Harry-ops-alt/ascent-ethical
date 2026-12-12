@@ -7,7 +7,7 @@ import { ChoiceTiles, Modal } from "@/components/choice";
 export default function Regulator() {
   const [open, setOpen] = useState(false), [saved, setSaved] = useState(false), [nudged, setNudged] = useState(false);
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
+    <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_320px] gap-5 items-start">
       <div className="flex flex-col gap-5">
         {saved && <p role="status" className="rounded-card bg-ok-bg text-ok px-4 py-3 text-sm font-semibold">🎉 Registered as charity 1209876. Amina sees her celebration page, trustees are emailed, the 25% offer has started and ID deletion is scheduled for 30 days.</p>}
         <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">

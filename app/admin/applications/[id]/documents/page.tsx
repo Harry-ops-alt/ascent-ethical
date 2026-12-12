@@ -27,7 +27,7 @@ export default function Documents() {
   return (
     <>
       <div className="flex flex-wrap justify-between items-end gap-3"><div><h2 className="text-lg font-semibold">Documents</h2><p className="text-sm text-muted">11 files · 2 to review · 1 missing</p></div><div className="flex gap-2"><Button>Download all</Button><Button variant="primary">Request a document</Button></div></div>
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <Group t="Identity documents" s="Restricted. Only the case manager and compliance can open these. Deleted 30 days after registration." rows={ids} />
           <Group t="Application documents" s="What goes to the Charity Commission." rows={apps} />

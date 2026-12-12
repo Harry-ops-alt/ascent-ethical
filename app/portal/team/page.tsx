@@ -42,7 +42,7 @@ export default function Team() {
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
         {ROLES.map((r) => <div key={r.n} className="bg-white border border-line rounded-card shadow-card p-4 flex flex-col gap-1.5" style={{ borderTop: `3px solid ${r.c}` }}><span className="font-semibold" style={{ color: r.c }}>{r.n}</span><span className="text-[13px] leading-5">{r.d}</span><span className="text-xs text-faint">{r.w}</span></div>)}
       </div>
-      <div className="grid xl:grid-cols-[minmax(0,1fr)_400px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_400px] gap-5 items-start">
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <div className="px-5 py-4"><h2 className="text-[17px] font-semibold">Trustees · 4</h2><p className="text-[13px] text-muted">The Commission needs at least 3. Each one is checked and signs a declaration.</p></div>

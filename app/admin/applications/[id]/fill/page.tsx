@@ -12,7 +12,7 @@ export default function Fill() {
         <div className="flex-1 min-w-[260px]"><p className="font-semibold">You&apos;re filling this in for Hannah Price</p><p className="text-sm text-muted">Every answer is marked &ldquo;entered by Sarah&rdquo;. Hannah will be asked to check and confirm them.</p></div>
         <Button>Stop and save</Button>
       </section>
-      <div className="grid lg:grid-cols-[220px_minmax(0,1fr)_280px] gap-5 items-start">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[220px_minmax(0,1fr)_280px] gap-5 items-start">
         <nav aria-label="Sections" className="hidden lg:flex flex-col gap-0.5 bg-white border border-line rounded-card shadow-card p-2">
           {["About the charity", "Purpose", "Public benefit", "Activities", "Money", "Trustees", "Governance", "Declarations"].map((t, i) => <span key={t} className={cx("flex gap-2.5 items-center px-2.5 py-2 rounded-lg text-sm", i === 1 && "bg-tint font-semibold text-navy")}>{i < 1 ? <span className="size-[18px] rounded-full bg-ok flex items-center justify-center"><Check className="size-2.5 text-white" strokeWidth={3} /></span> : <span className="size-[18px] rounded-full border-2 border-line-strong" />}{t}</span>)}
         </nav>

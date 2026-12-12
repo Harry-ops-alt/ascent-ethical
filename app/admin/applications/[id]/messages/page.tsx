@@ -14,7 +14,7 @@ export default function Messages() {
   );
   const Note = ({ who, t, text }: { who: string; t: string; text: string }) => <div className="sm:mx-10 px-3.5 py-2.5 rounded-[10px] bg-[#FFF8E6] border border-dashed border-[#D9B44A] text-sm"><span className="inline-flex items-center gap-1.5 text-xs font-semibold text-warn"><Lock className="size-3" />Internal note · {who} · {t} · client can&apos;t see this</span><p className="mt-1">{text}</p></div>;
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
+    <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
       <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
         <div className="px-4 py-3.5 border-b border-line flex flex-wrap justify-between items-center gap-3"><div className="flex items-center gap-2"><Avatar name="Amina Khan" color="#C2410C" size={28} /><span className="text-sm"><strong>Amina Khan</strong> <span className="text-muted">and Daniel Okafor (cc)</span></span></div><span className="text-xs text-muted">Usually replies within 4 hours</span></div>
         <div className="px-4 py-5 flex flex-col gap-4">

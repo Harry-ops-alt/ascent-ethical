@@ -13,7 +13,7 @@ export default function Partners() {
           ))}
         </tbody></table></div>
       </section>
-      <div className="grid lg:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5">
         <Panel title="Pending approval · Ahmed & Co Accountants"><KeyValue rows={[["Contact", "Yusuf Ahmed, Partner"], ["How they help", "Advise around 40 small charities"], ["Bank details", "Received, verified by Stripe"], ["Agreement", "Signed 24 Nov"]]} /><div className="flex flex-wrap gap-2"><Button variant="primary">Approve at 15%</Button><Button>Change rate</Button><Button>Decline</Button></div></Panel>
         <Panel title="Commission rules" action="Edit in Settings" actionHref="/admin/settings"><TickList className="text-sm" items={["Standard rate 15% of the registration fee", "Referral link lasts 90 days", "Reversed if the client cancels within 14 days", "Paid on the 1st of each month, minimum £50", "No commission on the 25% existing-client offers"]} /></Panel>
       </div>

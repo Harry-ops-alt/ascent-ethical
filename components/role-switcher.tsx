@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Users, X } from "lucide-react";
 import { roles, people } from "@/lib/data";
 import { useRole } from "@/lib/role";
@@ -12,8 +12,10 @@ export function RoleSwitcher() {
   const { role, setRole, def, person } = useRole();
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const path = usePathname();
+  if (!["/admin", "/portal", "/partner"].some((a) => path.startsWith(a))) return null;
   return (
-    <div className="fixed left-3 bottom-24 lg:bottom-4 z-[70] print:hidden">
+    <div className="fixed right-3 bottom-[84px] lg:bottom-4 lg:right-4 z-[70] print:hidden flex flex-col items-end">
       {open && (
         <div role="dialog" aria-label="Switch prototype role" className="mb-2 w-72 rounded-2xl bg-white border border-line shadow-[0_20px_48px_rgba(16,24,40,.22)] overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-line bg-tint-2">
@@ -37,8 +39,8 @@ export function RoleSwitcher() {
           ))}
         </div>
       )}
-      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 h-10 pl-2 pr-3.5 rounded-full bg-ink text-white text-[13px] font-semibold shadow-lg">
-        <Users className="size-4 ml-1" /> {person.name.split(" ")[0]} · {def.label}
+      <button onClick={() => setOpen((o) => !o)} aria-label={`Prototype: viewing as ${person.name}, ${def.label}. Switch role`} className="flex items-center gap-2 h-10 px-3 lg:pl-2 lg:pr-3.5 rounded-full bg-ink/90 text-white text-[13px] font-semibold shadow-lg">
+        <Users className="size-4 lg:ml-1" /><span className="hidden lg:inline">{person.name.split(" ")[0]} · {def.label}</span>
       </button>
     </div>
   );
