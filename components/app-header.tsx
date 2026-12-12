@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { Button, Chip, Crumbs, LinkTabs, Stepper } from "./ui";
+import { AssistPanelButton } from "./assist-ui";
 import { STAGES, type Application } from "@/lib/data";
 
 const stageTone = { Intake: "mute", Documents: "info", Trustees: "warn", Drafting: "info", Compliance: "info", Submitted: "ok", Registered: "ok" } as const;
@@ -34,6 +35,7 @@ export function AppHeader({ app }: { app: Application }) {
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
+          <AssistPanelButton />
           <Button href={`${base}/messages`}>Message client</Button>
           {app.stage === "Drafting" || app.id === "app-0142" ? <Button href={`${base}/drafting`}>Drafting</Button> : null}
           <Button variant="primary" href={app.stage === "Compliance" ? "/admin/compliance" : app.stage === "Submitted" ? `${base}/regulator` : early ? `${base}/send-quote` : `${base}/submit`}>

@@ -17,10 +17,10 @@ export function Greeting({ name, sub, search = true }: { name: string; sub: stri
         <p className="mt-0.5 text-[15px] text-muted">{sub}</p>
       </div>
       {search && (
-        <Link href="/admin/assist" className="hidden md:flex items-center gap-2.5 h-10 w-[340px] px-3 rounded-[10px] border border-line bg-white shadow-card text-sm text-faint">
+        <button type="button" onClick={() => window.dispatchEvent(new Event("open-command"))} className="hidden md:flex items-center gap-2.5 h-10 w-[340px] text-left px-3 rounded-[10px] border border-line bg-white shadow-card text-sm text-faint">
           <Sparkles className="size-4 text-purple" /><span className="flex-1">Ask Assist or search…</span>
           <kbd className="text-[11px] text-muted border border-line rounded px-1.5">⌘K</kbd>
-        </Link>
+        </button>
       )}
     </div>
   );

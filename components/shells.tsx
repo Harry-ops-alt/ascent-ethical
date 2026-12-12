@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Avatar, LogoMark, Wordmark, cx } from "./ui";
 import { useRole } from "@/lib/role";
+import { CommandBar } from "./assist-ui";
 
 type NavItem = { label: string; href: string; icon: typeof Home; badge?: string; exact?: boolean };
 
@@ -82,7 +83,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="lg:hidden sticky top-0 z-30 flex items-center gap-2.5 bg-white border-b border-line px-4 h-14">
           <LogoMark size={28} /><Wordmark />
-          <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="ml-auto size-10 rounded-[10px] border border-line flex items-center justify-center"><Menu className="size-5" /></button>
+          <button aria-label="Ask Assist or search" onClick={() => window.dispatchEvent(new Event("open-command"))} className="ml-auto size-10 rounded-[10px] border border-line flex items-center justify-center"><Sparkles className="size-5 text-purple" /></button>
+          <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="size-10 rounded-[10px] border border-line flex items-center justify-center"><Menu className="size-5" /></button>
         </header>
         {open && (
           <div className="lg:hidden fixed inset-0 z-50 bg-ink/40" onClick={() => setOpen(false)}>
@@ -92,6 +94,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         )}
+        <CommandBar />
         <main className="flex-1 min-w-0 px-4 py-5 sm:px-8 sm:py-7 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">{children}</main>
       </div>
     </div>
