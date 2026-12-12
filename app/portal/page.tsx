@@ -3,23 +3,12 @@ import Link from "next/link";
 import { useRole } from "@/lib/role";
 import { Brief, Checklist, Greeting, AssistTag } from "@/components/desk";
 import { Avatar, Bar, Button, Chip, OpenDot, Panel, Stepper, cx } from "@/components/ui";
+import { CaseManagerCard } from "@/components/client-bits";
 
 export default function ClientDesk() {
   const { role } = useRole();
   if (role === "trustee") return <TrusteeDesk />;
   return <OwnerDesk />;
-}
-
-export function CaseManagerCard({ line = "Replies within a working day" }: { line?: string }) {
-  return (
-    <section className="bg-white border border-line rounded-card shadow-card p-4 flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <span className="relative"><Avatar name="Sarah Ahmed" color="#6D5BD0" size={44} /><span className="absolute right-0 bottom-0 size-[11px] rounded-full bg-ok border-2 border-white" /></span>
-        <div><p className="font-semibold">Sarah Ahmed</p><p className="text-[13px] text-muted">Your case manager · {line}</p></div>
-      </div>
-      <div className="flex gap-2"><Button variant="primary" href="/portal/messages">Message</Button><Button>Book a call</Button></div>
-    </section>
-  );
 }
 
 function OwnerDesk() {
