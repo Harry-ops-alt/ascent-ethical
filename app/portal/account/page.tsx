@@ -1,4 +1,6 @@
-import Link from "next/link";
+"use client";
+import { useState } from "react";
+import { Modal } from "@/components/choice";
 import { Avatar, Button, Chip, PageHead, Panel } from "@/components/ui";
 import { Toggle } from "@/components/choice";
 
@@ -7,6 +9,7 @@ const Row = ({ k, v, edit = true }: { k: string; v: string; edit?: boolean }) =>
 );
 
 export default function Account() {
+  const [close, setClose] = useState(false);
   return (
     <>
       <PageHead title="Your account" sub="Your details, who can see your charity's portal, and how we contact you." />
@@ -29,10 +32,15 @@ export default function Account() {
           <Panel title="Sign-in and privacy">
             <p className="text-sm text-muted">You sign in with a secure link sent to your email. No password to remember.</p>
             <div className="flex flex-wrap gap-2"><Button size="sm">Download my data</Button><Button size="sm">Sign out everywhere</Button></div>
-            <Link href="#" className="text-[13px] font-semibold text-bad">Close my account</Link>
+            <button type="button" onClick={() => setClose(true)} className="self-start text-[13px] font-semibold text-bad">Close my account</button>
           </Panel>
         </div>
       </div>
+      <Modal open={close} onClose={() => setClose(false)} title="Close your account?" sub="We'll talk to you first, so nothing is lost by accident."
+        footer={<><Button onClick={() => setClose(false)}>Keep my account</Button><Button variant="danger" onClick={() => setClose(false)} note="Request sent. Sarah will call you within a working day.">Ask to close</Button></>}>
+        <p className="text-sm">Your application and your charity&apos;s documents belong to you. Before we close anything, Sarah will send you a copy of everything and explain what happens to any work in progress.</p>
+        <p className="text-sm text-muted">We keep some records for as long as the law requires (for example payment records). Everything else is deleted.</p>
+      </Modal>
     </>
   );
 }

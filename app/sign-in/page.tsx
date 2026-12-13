@@ -1,19 +1,28 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { Lock, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Clock, Lock, Mail } from "lucide-react";
 import { BrandLockup } from "@/components/public-header";
 import { Field, Input } from "@/components/ui";
 
 export default function SignIn() {
   const [sent, setSent] = useState("");
+  const [expired, setExpired] = useState(false);
+  useEffect(() => { setExpired(new URLSearchParams(window.location.search).has("expired")); }, []);
   return (
     <main className="min-h-screen grid lg:grid-cols-2 bg-white">
       <div className="flex flex-col p-5 sm:p-12">
         <BrandLockup />
         <div className="flex-1 flex items-center justify-center py-10">
           <div className="w-full max-w-[400px] flex flex-col gap-5">
-            {sent ? (
+            {expired && !sent ? (
+              <>
+                <span className="size-12 rounded-full bg-warn-bg flex items-center justify-center"><Clock className="size-6 text-warn" /></span>
+                <h1 className="text-3xl font-semibold tracking-[-0.02em]">This link has expired</h1>
+                <p className="text-muted">Sign-in links work for 15 minutes. We can send you a new one.</p>
+                <button onClick={() => setExpired(false)} className="h-12 rounded-[10px] bg-navy text-white font-semibold">Send a new link</button>
+              </>
+            ) : sent ? (
               <>
                 <span className="size-12 rounded-full bg-tint flex items-center justify-center"><Mail className="size-6 text-navy" /></span>
                 <h1 className="text-3xl font-semibold tracking-[-0.02em]">Check your email</h1>

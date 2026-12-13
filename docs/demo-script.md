@@ -11,7 +11,9 @@ Everything uses sample data. Use the round people button (bottom right) to switc
 Switch to **Amina · Client Owner**.
 - **My desk**: what she needs to do, where the application is, who on her team owes something.
 - **Messages**: approve Sarah's draft reply to the Commission.
-- **Your application**: try **Help me write this**, then **Check your answers** and send.
+- **Your application**: all 5 parts work. In part 1, pick **Scotland** or **Northern Ireland** and watch the regulator and recommended structure change. In part 4, turn on a voting membership. Try **Help me write this** in part 2.
+- **Journey moments**: open the role switcher and pick **Just joined** (empty documents and messages, getting-started checklist) or **Waiting for decision** (nothing needed from you).
+- **Documents**: upload a real file. Anything over 20 MB shows the "too large" message.
 - **Team**: invite people; pick Trustee or Viewer to see what changes.
 - **Quote** (`/portal/quote`): choose how to pay; **Registered** (`/portal/registered`) is the celebration page.
 - Switch to **Yusuf · Trustee** and complete the trustee checklist (photo ID, then sign).
@@ -24,11 +26,15 @@ Switch to **Sarah · Case Officer**.
 - **Applications** → Northside: every tab, **Ask Assist**, **Drafting** (accept the AI suggestion), **Regulator** → **Record outcome**.
 - **Applications** → Kirkstall Youth Trust: the early "awaiting deposit" view; **Payments** → Take a payment.
 - **Compliance**: mark the last checks and see **Approve and lock** unlock.
+- **Settings** (as Harun): Services catalogue, Regulator rules (all marked "to check"), Document templates, Email templates with a live preview of every client email, Team and notifications.
 
 ## 4. Other roles (1 min)
 - **Harun · Super Admin** desk: approvals, risk, team workload.
 - **Priya · Finance** and **James · Compliance** desks.
 - **Joseph · Partner**: earnings, referral link, funnel.
+
+## Buttons that aren't wired up yet
+Any button that would talk to a real system (Stripe, email, file storage) shows a small "Prototype" note at the bottom of the screen instead of doing nothing.
 
 ## What to look for
 Does each screen make sense without explanation? Is anything missing from your real process? Note the page and what you'd change.

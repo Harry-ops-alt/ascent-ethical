@@ -1,13 +1,14 @@
 "use client";
 import { useState } from "react";
 import { Check, Paperclip, Send } from "lucide-react";
-import { Avatar, Button, PageHead, cx } from "@/components/ui";
+import { Avatar, Button, EmptyState, PageHead, cx } from "@/components/ui";
+import { MessageCircle } from "lucide-react";
 import { useRole, clientCan } from "@/lib/role";
 
 type Msg = { me?: boolean; text: string; meta: string };
 
 export default function Messages() {
-  const { role } = useRole();
+  const { role, stage } = useRole();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [reply, setReply] = useState<"" | "sent" | "change">("");
@@ -38,6 +39,13 @@ export default function Messages() {
             <div className="flex-1"><p className="font-semibold">Sarah Ahmed</p><p className="text-[13px] text-muted">Your case manager · usually replies within a working day</p></div>
             <span className="hidden sm:inline"><Button size="sm">Book a call</Button></span>
           </div>
+          {stage === "new" ? (
+            <div className="px-4 py-5 flex flex-col gap-4">
+              {msgs.length === 0 ? <EmptyState icon={<MessageCircle className="size-5 text-muted" />} title="No messages yet" text="Sarah will introduce herself here. You can message her any time." />
+                : msgs.map((m, i) => <Bubble key={i} {...m} />)}
+              {msgs.length > 0 && <Bubble text="Thanks! I've got that and I'll reply properly within a working day. Sarah" meta="Sarah · now (sample reply)" />}
+            </div>
+          ) : (
           <div className="px-4 py-5 flex flex-col gap-4">
             <Day d="Tuesday 18 November" />
             <Bubble text="Hi Amina, your application passed our compliance review and I've just submitted it to the Charity Commission. I'll keep an eye out for their reply." meta="Sarah · 14:05" />
@@ -56,6 +64,7 @@ export default function Messages() {
             </div>
             {msgs.map((m, i) => <Bubble key={i} {...m} />)}
           </div>
+          )}
           {clientCan.message(role) ? (
             <div className="border-t border-line p-3 flex gap-2.5 items-end">
               <button aria-label="Attach a file" className="size-10 rounded-[10px] border border-line flex items-center justify-center flex-none"><Paperclip className="size-[18px] text-muted" /></button>

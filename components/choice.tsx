@@ -3,11 +3,15 @@ import { useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { cx } from "./ui";
 
-export function ChoiceTiles({ options, multi, initial = [], cols = 2 }: { options: { label: string; sub?: string }[]; multi?: boolean; initial?: string[]; cols?: 2 | 3 }) {
+export function ChoiceTiles({ options, multi, initial = [], cols = 2, onChange }: { options: { label: string; sub?: string }[]; multi?: boolean; initial?: string[]; cols?: 2 | 3 | 4; onChange?: (sel: string[]) => void }) {
   const [sel, setSel] = useState<string[]>(initial);
-  const toggle = (l: string) => setSel((s) => (multi ? (s.includes(l) ? s.filter((x) => x !== l) : [...s, l]) : [l]));
+  const toggle = (l: string) => {
+    const next = multi ? (sel.includes(l) ? sel.filter((x) => x !== l) : [...sel, l]) : [l];
+    setSel(next);
+    onChange?.(next);
+  };
   return (
-    <div role={multi ? "group" : "radiogroup"} className={cx("grid gap-2.5", cols === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+    <div role={multi ? "group" : "radiogroup"} className={cx("grid gap-2.5", cols === 4 ? "grid-cols-2 lg:grid-cols-4" : cols === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
       {options.map((o) => {
         const on = sel.includes(o.label);
         return (
@@ -26,10 +30,10 @@ export function ChoiceTiles({ options, multi, initial = [], cols = 2 }: { option
   );
 }
 
-export function Toggle({ initial = false, label }: { initial?: boolean; label: string }) {
+export function Toggle({ initial = false, label, onChange }: { initial?: boolean; label: string; onChange?: (on: boolean) => void }) {
   const [on, setOn] = useState(initial);
   return (
-    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => setOn(!on)} className={cx("relative w-10 h-6 rounded-full flex-none transition-colors", on ? "bg-navy" : "bg-[#D4D7E0]")}>
+    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => { setOn(!on); onChange?.(!on); }} className={cx("relative w-10 h-6 rounded-full flex-none transition-colors", on ? "bg-navy" : "bg-[#D4D7E0]")}>
       <span className={cx("absolute top-[3px] size-[18px] rounded-full bg-white shadow transition-all", on ? "left-[19px]" : "left-[3px]")} />
     </button>
   );

@@ -19,7 +19,7 @@ export default function Payments() {
             ))}
           </Panel>
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
-            <div className="px-4 py-3.5 flex justify-between items-center"><h2 className="text-[15px] font-semibold">Transactions</h2><a className="text-[13px] font-semibold text-navy" href="#">Open in Stripe ↗</a></div>
+            <div className="px-4 py-3.5 flex justify-between items-center"><h2 className="text-[15px] font-semibold">Transactions</h2><Button size="sm" variant="ghost" note="Prototype: this opens the payment in the Stripe dashboard.">Open in Stripe ↗</Button></div>
             <div className="overflow-x-auto"><table className="w-full text-sm"><tbody>
               {([["2 Nov 2026", "Deposit · INV-1042", "Visa ••4242", "£600.00", "Succeeded", "ok"], ["2 Nov 2026", "Direct Debit mandate set up", "Barclays ••4410", "—", "Active", "info"], ["31 Oct 2026", "Quote accepted · Q-0142", "—", "£2,000.00", "Accepted", "mute"]] as const).map(([a, b, c, d, e, k]) => (
                 <tr key={b}><td className="px-4 py-3 border-t border-line text-[13px] text-muted whitespace-nowrap">{a}</td><td className="px-4 py-3 border-t border-line">{b}</td><td className="px-4 py-3 border-t border-line text-[13px] text-muted">{c}</td><td className="px-4 py-3 border-t border-line text-right font-semibold tabular">{d}</td><td className="px-4 py-3 border-t border-line text-right"><Chip tone={k} dot>{e}</Chip></td></tr>

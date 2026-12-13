@@ -7,6 +7,7 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
 import { RoleProvider } from "@/lib/role";
 import { RoleSwitcher } from "@/components/role-switcher";
+import { Toaster } from "@/components/toaster";
 
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RoleProvider>
           {children}
           <RoleSwitcher />
+          <Toaster />
         </RoleProvider>
       </body>
     </html>
