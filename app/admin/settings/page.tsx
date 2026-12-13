@@ -4,17 +4,22 @@ import { useState } from "react";
 import { GripVertical, Sparkles } from "lucide-react";
 import { Button, Chip, Field, Input, PageHead, Panel, Select, TickList, cx } from "@/components/ui";
 import { Modal, Toggle } from "@/components/choice";
+import { useRole } from "@/lib/role";
+import { asStaff, settingsTabAccess } from "@/lib/permissions";
 import { ServicesTab, RulesTab, DocTemplatesTab, EmailTemplatesTab, TeamTab } from "@/components/settings-tabs";
 
 const tabs = ["Packages and prices", "Services", "Offers", "Checklists", "Regulator rules", "Document templates", "Email templates", "Team and notifications"];
 
 export default function Settings() {
-  const [tab, setTab] = useState(0);
+  const staff = asStaff(useRole().role);
+  const allowedTabs = tabs.map((t, i) => [t, i] as const).filter(([t]) => settingsTabAccess[staff].includes(t));
+  const [picked, setTab] = useState<number | null>(null);
+  const tab = picked !== null && allowedTabs.some(([, i]) => i === picked) ? picked : allowedTabs[0]?.[1] ?? 0;
   const [log, setLog] = useState(false);
   return (
     <>
-      <PageHead title="Settings" sub="Change prices, checklists and templates here. Changes apply to new clients only." actions={<><Button href="/admin/settings/assist"><Sparkles className="size-4 text-purple" />Assist (AI)</Button><Button onClick={() => setLog(true)}>View change log</Button><Button variant="primary" onClick={() => {}} note="Saved. Changes apply to new clients from now.">Save changes</Button></>} />
-      <div role="tablist" className="flex gap-5 border-b border-line overflow-x-auto">{tabs.map((t, i) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={cx("py-2.5 -mb-px text-sm whitespace-nowrap", tab === i ? "border-b-2 border-navy text-navy font-semibold" : "text-muted font-medium")}>{t}</button>)}</div>
+      <PageHead title="Settings" sub="Change prices, checklists and templates here. Changes apply to new clients only." actions={<>{staff === "super_admin" && <Button href="/admin/settings/assist"><Sparkles className="size-4 text-purple" />Assist (AI)</Button>}<Button onClick={() => setLog(true)}>View change log</Button><Button variant="primary" onClick={() => {}} note="Saved. Changes apply to new clients from now.">Save changes</Button></>} />
+      <div role="tablist" className="flex gap-5 border-b border-line overflow-x-auto">{allowedTabs.map(([t, i]) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => setTab(i)} className={cx("py-2.5 -mb-px text-sm whitespace-nowrap", tab === i ? "border-b-2 border-navy text-navy font-semibold" : "text-muted font-medium")}>{t}</button>)}</div>
       {tab === 0 && <div className="grid md:grid-cols-3 gap-5">
         {[["Silver", "£650", "Pay in full or 2 instalments", ["Eligibility check", "Governing document", "Full application written for you", "Email support"], "#8A8FA3"], ["Gold", "£1,400", "Pay in full or 3 instalments", ["Everything in Silver", "Named case officer", "Trustee checks done for you", "Bank account guidance"], "#C9A227"], ["Platinum", "£2,400", "Pay in full or 3 instalments", ["Everything in Gold", "Gift Aid set-up included", "First year accounts", "Priority drafting"], "#1E1850"]].map(([n, p, ins, f, c]) => (
           <section key={n as string} className="bg-white border border-line rounded-card shadow-card p-5 flex flex-col gap-3.5" style={{ borderTop: `4px solid ${c}` }}>
@@ -45,7 +50,7 @@ export default function Settings() {
           <div key={w} className="flex gap-3 text-sm border-b border-line pb-3 last:border-0"><span className="w-32 flex-none text-faint">{w}</span><span><strong>{who}</strong> · {what}</span></div>
         ))}
       </Modal>
-      <p className="text-sm"><Link href="/admin/settings/assist" className="font-semibold text-navy">Assist (AI) settings →</Link></p>
+      {staff === "super_admin" && <p className="text-sm"><Link href="/admin/settings/assist" className="font-semibold text-navy">Assist (AI) settings →</Link></p>}
     </>
   );
 }

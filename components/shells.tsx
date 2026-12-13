@@ -10,6 +10,8 @@ import {
 import { Avatar, LogoMark, Wordmark, cx } from "./ui";
 import { useRole } from "@/lib/role";
 import { CommandBar } from "./assist-ui";
+import { areaForPath, asStaff, canOpen, areaLabels } from "@/lib/permissions";
+import { Lock } from "lucide-react";
 
 type NavItem = { label: string; href: string; icon: typeof Home; badge?: string; exact?: boolean };
 
@@ -43,9 +45,14 @@ const adminGroups: { title: string; items: NavItem[] }[] = [
 
 function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
+  const { role } = useRole();
+  const staff = asStaff(role);
+  const groups = adminGroups
+    .map((g) => ({ ...g, items: g.items.filter((it) => canOpen(staff, areaForPath(it.href))) }))
+    .filter((g) => g.items.length > 0);
   return (
     <nav aria-label="Admin" className="flex flex-col gap-px">
-      {adminGroups.map((g) => (
+      {groups.map((g) => (
         <div key={g.title}>
           <p className="mx-2.5 mt-3.5 mb-1 text-[11px] font-semibold uppercase tracking-[.08em] text-faint">{g.title}</p>
           {g.items.map((it) => {
@@ -66,8 +73,22 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function NoAccess({ what }: { what: string }) {
+  return (
+    <section className="bg-white border border-line rounded-card shadow-card p-8 flex flex-col items-center text-center gap-3 max-w-[520px] mx-auto mt-10">
+      <span className="size-11 rounded-full bg-soft flex items-center justify-center"><Lock className="size-5 text-muted" /></span>
+      <h1 className="text-xl font-semibold">You don&apos;t have access to {what}</h1>
+      <p className="text-sm text-muted">Your role doesn&apos;t include this. If you need it, ask a partner to change your permissions in Users and roles.</p>
+      <Link href="/admin" className="h-10 px-4 rounded-[10px] bg-navy text-white text-sm font-semibold flex items-center">Back to my desk</Link>
+    </section>
+  );
+}
+
 export function AdminShell({ children }: { children: ReactNode }) {
-  const { person, def } = useRole();
+  const { person, def, role } = useRole();
+  const path = usePathname();
+  const area = areaForPath(path);
+  const allowed = canOpen(asStaff(role), area);
   const [open, setOpen] = useState(false);
   const staff = def.area === "admin" ? person : { name: "Harun", color: "#1E1850", title: "Super Admin" };
   return (
@@ -95,7 +116,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
         )}
         <CommandBar />
-        <main className="flex-1 min-w-0 px-4 py-5 sm:px-8 sm:py-7 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">{children}</main>
+        <main className="flex-1 min-w-0 px-4 py-5 sm:px-8 sm:py-7 flex flex-col gap-5 max-w-[1440px] w-full mx-auto">{allowed ? children : <NoAccess what={areaLabels[area]} />}</main>
       </div>
     </div>
   );
@@ -118,6 +139,7 @@ export function ClientShell({ children, title }: { children: ReactNode; title?: 
   const role = ["owner", "contributor", "trustee", "viewer"].includes(rawRole) ? rawRole : "owner";
   const [open, setOpen] = useState(false);
   const items = clientAll.filter((i) => !i.roles || i.roles.includes(role));
+  const blocked = clientAll.find((i) => i.roles && !i.roles.includes(role) && isActive(path, i));
   const tabs = items.filter((i) => i.tab).slice(0, 4);
   const extras = items.filter((i) => i.extra);
   const client = ["owner", "contributor", "trustee", "viewer"].includes(role) ? person : { name: "Amina Khan", color: "#C2410C" };
@@ -164,7 +186,14 @@ export function ClientShell({ children, title }: { children: ReactNode; title?: 
             </div>
           </div>
         )}
-        <main className="flex-1 min-w-0 px-4 pt-4 pb-28 lg:pb-14 sm:px-8 lg:px-10 lg:pt-8 flex flex-col gap-5 max-w-[1100px] w-full">{children}</main>
+        <main className="flex-1 min-w-0 px-4 pt-4 pb-28 lg:pb-14 sm:px-8 lg:px-10 lg:pt-8 flex flex-col gap-5 max-w-[1100px] w-full">{blocked ? (
+          <section className="bg-white border border-line rounded-card shadow-card p-8 flex flex-col items-center text-center gap-3 max-w-[480px] mx-auto mt-6">
+            <span className="size-11 rounded-full bg-soft flex items-center justify-center"><Lock className="size-5 text-muted" /></span>
+            <h1 className="text-xl font-semibold">{blocked.label} isn&apos;t part of your role</h1>
+            <p className="text-sm text-muted">{role === "trustee" ? "As a trustee you can complete your checklist, follow progress and message the case manager." : "Ask the lead contact if you need access."}</p>
+            <Link href="/portal" className="h-10 px-4 rounded-[10px] bg-navy text-white text-sm font-semibold flex items-center">Back to my desk</Link>
+          </section>
+        ) : children}</main>
         <nav aria-label="Portal" className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line shadow-[0_-2px_10px_rgba(30,24,80,.06)] flex justify-around px-1 pt-1.5 pb-3">
           {tabs.map((it) => {
             const on = isActive(path, it);

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { ApplicationService } from "@/lib/services";
+import { useRole } from "@/lib/role";
+import { applicationScope, asStaff } from "@/lib/permissions";
 import { people, stageColor, STAGES } from "@/lib/data";
 import { Avatar, Bar, Button, Chip, PageHead, StatStrip, cx } from "@/components/ui";
 
@@ -11,7 +13,9 @@ const tabs = ["All", "Needs attention", "Waiting on client", "With regulator", "
 export default function Applications() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("All");
   const [q, setQ] = useState("");
-  const all = ApplicationService.list();
+  const { role } = useRole();
+  const staff = asStaff(role);
+  const all = ApplicationService.list().filter((a) => applicationScope[staff] !== "assigned" || a.owner === "sarah");
   const rows = useMemo(() => all.filter((a) => {
     if (q && !(a.org + a.ref + a.lead).toLowerCase().includes(q.toLowerCase())) return false;
     if (tab === "Needs attention") return a.dueTone === "bad" || a.dueTone === "warn";
@@ -22,7 +26,7 @@ export default function Applications() {
   }), [all, q, tab]);
   return (
     <>
-      <PageHead title="Applications" sub="Every charity we're registering, in one list. Click a row to open it." actions={<><Button href="/admin/pipeline">Board view</Button><Button variant="primary" href="/admin/applications/new">+ New application</Button></>} />
+      <PageHead title="Applications" sub={applicationScope[staff] === "assigned" ? "Your applications. Click a row to open it." : applicationScope[staff] === "status only" ? "Status and payments for every application." : "Every charity we're registering, in one list. Click a row to open it."} actions={staff === "finance" ? undefined : <><Button href="/admin/pipeline">Board view</Button><Button variant="primary" href="/admin/applications/new">+ New application</Button></>} />
       <StatStrip items={[{ label: "In progress", value: "24", sub: "£15,850 in fees" }, { label: "Needs attention", value: "4", tone: "#B42318", sub: "2 overdue" }, { label: "Waiting on client", value: "3", sub: "longest 6 days" }, { label: "With regulator", value: "5", sub: "avg. day 19" }, { label: "Registered this year", value: "38", tone: "#1E7A4F" }]} />
       <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
         <div role="tablist" className="flex gap-5 px-4 border-b border-line overflow-x-auto">

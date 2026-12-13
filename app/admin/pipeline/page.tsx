@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { MessageCircle, Paperclip } from "lucide-react";
 import { ApplicationService } from "@/lib/services";
+import { useRole } from "@/lib/role";
+import { applicationScope, asStaff } from "@/lib/permissions";
 import { money, people, stageColor, STAGES } from "@/lib/data";
 import { Avatar, Button, Chip, PageHead, cx } from "@/components/ui";
 
@@ -10,7 +12,9 @@ const pkgColor = { Silver: "#8A8FA3", Gold: "#B8860B", Platinum: "#1E1850" };
 
 export default function Pipeline() {
   const [view, setView] = useState<"Board" | "List">("Board");
-  const apps = ApplicationService.list().filter((a) => a.stage !== "Registered" && a.paid > 0);
+  const { role } = useRole();
+  const staff = asStaff(role);
+  const apps = ApplicationService.list().filter((a) => a.stage !== "Registered" && a.paid > 0 && (applicationScope[staff] !== "assigned" || a.owner === "sarah"));
   const cols = STAGES.filter((s) => s !== "Registered");
   return (
     <>
