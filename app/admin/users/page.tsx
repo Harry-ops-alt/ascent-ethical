@@ -1,6 +1,7 @@
 import { Avatar, Button, Chip, PageHead } from "@/components/ui";
 import { people } from "@/lib/data";
 import { Toggle } from "@/components/choice";
+import { RoleMatrixMobile } from "@/components/role-matrix-mobile";
 import { areaAccess, areaLabels, applicationScope, appTabAccess, staffRoles, type Area } from "@/lib/permissions";
 
 const roleNames = { super_admin: "Super Admin", case_officer: "Case Officer", compliance: "Compliance", finance: "Finance" } as const;
@@ -22,8 +23,9 @@ export default function Users() {
           </div>
         ); })}
       </section>
-      <section className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
-        <div className="px-5 py-4 border-b border-line"><h2 className="text-[15px] font-semibold">What each role can open</h2><p className="text-[13px] text-muted">The menu changes to match. Switch roles with the button in the bottom corner to see it.</p><p className="md:hidden mt-1 text-[13px] text-muted">Swipe the table sideways to see every role.</p></div>
+      <RoleMatrixMobile />
+      <section className="max-md:hidden bg-white border border-line rounded-card shadow-card overflow-x-auto">
+        <div className="px-5 py-4 border-b border-line"><h2 className="text-[15px] font-semibold">What each role can open</h2><p className="text-[13px] text-muted">The menu changes to match. Switch roles with the button in the bottom corner to see it.</p></div>
         <table className="matrix w-full text-sm min-w-[640px] table-fixed">
           <thead><tr><th className="w-[220px] text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-[.06em] text-faint">Area</th>{staffRoles.map((r) => <th key={r} className="px-3 py-2.5 text-xs font-semibold uppercase tracking-[.06em] text-faint">{roleNames[r]}</th>)}</tr></thead>
           <tbody>
