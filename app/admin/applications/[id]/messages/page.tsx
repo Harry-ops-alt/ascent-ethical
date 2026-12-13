@@ -27,7 +27,7 @@ export default function Messages() {
         <div className="border-t border-line p-4 flex flex-col gap-2.5">
           <div role="tablist" className="self-start inline-flex p-[3px] bg-[#EEF0F4] rounded-lg text-[13px] font-semibold">{(["reply", "note"] as const).map((m) => <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={cx("px-3 py-1 rounded-md", mode === m && "bg-white shadow-card")}>{m === "reply" ? "Reply to client" : "Internal note"}</button>)}</div>
           <textarea aria-label={mode === "reply" ? "Reply" : "Internal note"} rows={3} value={v} onChange={(e) => setV(e.target.value)} className={cx("rounded-[10px] border px-3 py-2.5 text-sm", mode === "note" ? "border-[#D9B44A] bg-[#FFFBEF]" : "border-line")} />
-          <div className="flex flex-wrap justify-between gap-2"><div className="flex gap-2"><Button size="sm">Attach</Button><Button size="sm">Saved replies</Button><Button size="sm">Request a document</Button></div><Button size="sm" variant="primary" onClick={() => { if (v.trim()) { setItems([...items, { note: mode === "note", text: v }]); setV(""); } }}>{mode === "note" ? "Add note" : "Send"}</Button></div>
+          <div className="flex flex-wrap justify-between gap-2"><div className="flex flex-wrap gap-2"><Button size="sm">Attach</Button><Button size="sm">Saved replies</Button><Button size="sm">Request a document</Button></div><Button size="sm" variant="primary" onClick={() => { if (v.trim()) { setItems([...items, { note: mode === "note", text: v }]); setV(""); } }}>{mode === "note" ? "Add note" : "Send"}</Button></div>
         </div>
       </section>
       <div className="flex flex-col gap-5">

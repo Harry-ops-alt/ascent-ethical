@@ -8,6 +8,7 @@ import "./globals.css";
 import { RoleProvider } from "@/lib/role";
 import { RoleSwitcher } from "@/components/role-switcher";
 import { Toaster } from "@/components/toaster";
+import { StackTables } from "@/components/stack-tables";
 
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <RoleSwitcher />
           <Toaster />
+          <StackTables />
         </RoleProvider>
       </body>
     </html>

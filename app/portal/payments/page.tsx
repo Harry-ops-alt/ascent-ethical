@@ -13,11 +13,15 @@ export default function Payments() {
           </Panel>
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <h2 className="px-5 py-4 text-[17px] font-semibold">Receipts</h2>
-            <table className="w-full text-sm"><tbody>
+            <ul>
               {[["1 Dec", "Finance management", "£60.00"], ["18 Nov", "Registration · submission", "£700.00"], ["16 Nov", "Registration · sign-off", "£700.00"], ["2 Nov", "Registration · deposit", "£600.00"], ["2 Nov", "Bank account set-up", "£150.00"]].map(([a, b, c]) => (
-                <tr key={a + b}><td className="px-5 py-3 border-t border-line text-muted whitespace-nowrap">{a}</td><td className="px-5 py-3 border-t border-line">{b}</td><td className="px-5 py-3 border-t border-line text-right font-semibold tabular">{c}</td><td className="px-5 py-3 border-t border-line text-right"><button aria-label={`Download receipt for ${b}`}><Download className="size-[18px] text-muted" /></button></td></tr>
+                <li key={a + b} className="flex items-center gap-3 px-5 py-3 border-t border-line text-sm">
+                  <span className="flex-1 min-w-0"><span className="block font-medium">{b}</span><span className="text-xs text-muted">{a}</span></span>
+                  <span className="font-semibold tabular">{c}</span>
+                  <button aria-label={`Download receipt for ${b}`} className="size-10 -mr-2 flex items-center justify-center rounded-lg hover:bg-soft"><Download className="size-[18px] text-muted" /></button>
+                </li>
               ))}
-            </tbody></table>
+            </ul>
           </section>
         </div>
         <div className="flex flex-col gap-5">

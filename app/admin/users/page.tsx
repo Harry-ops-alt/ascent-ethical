@@ -23,8 +23,8 @@ export default function Users() {
         ); })}
       </section>
       <section className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
-        <div className="px-5 py-4 border-b border-line"><h2 className="text-[15px] font-semibold">What each role can open</h2><p className="text-[13px] text-muted">The menu changes to match. Switch roles with the button in the bottom corner to see it.</p></div>
-        <table className="w-full text-sm min-w-[640px] table-fixed">
+        <div className="px-5 py-4 border-b border-line"><h2 className="text-[15px] font-semibold">What each role can open</h2><p className="text-[13px] text-muted">The menu changes to match. Switch roles with the button in the bottom corner to see it.</p><p className="md:hidden mt-1 text-[13px] text-muted">Swipe the table sideways to see every role.</p></div>
+        <table className="matrix w-full text-sm min-w-[640px] table-fixed">
           <thead><tr><th className="w-[220px] text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-[.06em] text-faint">Area</th>{staffRoles.map((r) => <th key={r} className="px-3 py-2.5 text-xs font-semibold uppercase tracking-[.06em] text-faint">{roleNames[r]}</th>)}</tr></thead>
           <tbody>
             {(Object.keys(areaLabels) as Area[]).map((a) => (

@@ -20,13 +20,13 @@ export default function Pipeline() {
     <>
       <PageHead title="Pipeline" sub={`${apps.length} shown · ${money(apps.reduce((s, a) => s + a.fee, 0))} in progress`} actions={<><div role="group" aria-label="View" className="inline-flex p-[3px] bg-[#EEF0F4] rounded-lg">{(["Board", "List"] as const).map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={cx("px-3.5 py-1.5 rounded-md text-[13px] font-semibold", view === v ? "bg-white shadow-card" : "text-muted")}>{v}</button>)}</div><Button variant="primary" href="/admin/applications/new">+ New application</Button></>} />
       {view === "List" ? <p className="text-sm text-muted">The list view lives in <Link href="/admin/applications" className="font-semibold text-navy">Applications</Link>.</p> : (
-        <div className="flex gap-4 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex flex-col md:flex-row gap-5 md:gap-4 md:overflow-x-auto pb-2 md:-mx-4 md:px-4 lg:mx-0 lg:px-0">
           {cols.map((s) => {
             const items = apps.filter((a) => a.stage === s);
             return (
-              <section key={s} aria-label={s} className="flex-[0_0_268px] flex flex-col gap-2.5">
+              <section key={s} aria-label={s} className={cx("md:flex-[0_0_268px] flex flex-col gap-2.5", items.length === 0 && "max-md:hidden")}>
                 <header className="flex items-center gap-2 px-1"><span className="size-2 rounded-full" style={{ background: stageColor[s] }} /><h2 className="text-sm font-semibold">{s}</h2><span className="text-xs text-muted bg-soft rounded-full px-1.5 tabular">{items.length}</span><span className="ml-auto text-xs text-faint tabular">{money(items.reduce((t, a) => t + a.fee, 0))}</span></header>
-                <div className="flex flex-col gap-2.5 p-2 bg-[#F1F2F6] rounded-xl min-h-[420px]">
+                <div className="flex flex-col gap-2.5 p-2 md:bg-[#F1F2F6] rounded-xl md:min-h-[420px] max-md:p-0">
                   {items.map((a) => {
                     const cm = people[a.owner]; const st = STAGES.indexOf(a.stage) + 1;
                     return (
@@ -38,7 +38,7 @@ export default function Pipeline() {
                       </Link>
                     );
                   })}
-                  <Link href="/admin/applications/new" className="flex items-center justify-center p-2.5 rounded-[10px] border border-dashed border-line-strong text-[13px] text-muted">+ Add application</Link>
+                  <Link href="/admin/applications/new" className="max-md:hidden flex items-center justify-center p-2.5 rounded-[10px] border border-dashed border-line-strong text-[13px] text-muted">+ Add application</Link>
                 </div>
               </section>
             );

@@ -18,7 +18,7 @@ export function ServicesTab() {
       {kinds.map((k) => (
         <section key={k} className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
           <h2 className="px-5 py-4 text-[15px] font-semibold border-b border-line">{k}</h2>
-          <table className="w-full text-sm min-w-[640px]">
+          <table className="stack w-full text-sm md:min-w-[640px]">
             <thead><tr><Th>Service</Th><Th>Default price</Th><Th>Status</Th><Th>Notes</Th><Th right /></tr></thead>
             <tbody>
               {catalogue.filter((c) => c.kind === k).map((c) => (
@@ -54,7 +54,7 @@ export function RulesTab() {
       </div>
       <section className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
         <h2 className="px-5 py-4 text-[15px] font-semibold border-b border-line">Structures and where they can be used</h2>
-        <table className="w-full text-sm min-w-[720px]">
+        <table className="matrix w-full text-sm min-w-[720px]">
           <thead><tr><Th>Structure</Th>{["England", "Wales", "Scotland", "Northern Ireland"].map((n) => <Th key={n}>{n}</Th>)}<Th>Companies House</Th><Th>Status</Th></tr></thead>
           <tbody>
             {structures.map((s) => (
@@ -89,7 +89,7 @@ export function DocTemplatesTab() {
     <div className="flex flex-col gap-5">
       <section className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
         <div className="px-5 py-4 border-b border-line flex items-center justify-between gap-3"><div><h2 className="text-[15px] font-semibold">Governing documents</h2><p className="text-[13px] text-muted">Filled in from intake answers. Assist drafts the objects; a person always approves.</p></div><Button size="sm">Upload new version</Button></div>
-        <table className="w-full text-sm min-w-[640px]">
+        <table className="stack w-full text-sm md:min-w-[640px]">
           <thead><tr><Th>Template</Th><Th>Where</Th><Th>Version</Th><Th>Compliance</Th><Th right /></tr></thead>
           <tbody>
             {docs.map(([n, w, v, st, tone]) => (
@@ -177,7 +177,7 @@ export function TeamTab() {
       </Panel>
       <section className="lg:col-span-2 bg-white border border-line rounded-card shadow-card overflow-x-auto">
         <div className="px-5 py-4 border-b border-line"><h2 className="text-[15px] font-semibold">Staff notifications</h2><p className="text-[13px] text-muted">Default for everyone. Each person can turn things down in their own account.</p></div>
-        <table className="w-full text-sm min-w-[560px]">
+        <table className="matrix w-full text-sm min-w-[560px]">
           <thead><tr><Th>When</Th><Th><span className="inline-flex items-center gap-1.5"><Mail className="size-3.5" />Email</span></Th><Th><span className="inline-flex items-center gap-1.5"><MessageSquare className="size-3.5" />SMS</span></Th><Th><span className="inline-flex items-center gap-1.5"><Bell className="size-3.5" />In app</span></Th></tr></thead>
           <tbody>
             {events.map(([e, em, sms, app]) => (

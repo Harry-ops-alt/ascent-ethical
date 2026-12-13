@@ -71,7 +71,7 @@ export default function Team() {
         <div className="flex flex-col gap-5">
           <section className="bg-white border border-line rounded-card shadow-card overflow-hidden">
             <h2 className="px-5 py-4 text-[17px] font-semibold">What each role can do</h2>
-            <div className="overflow-x-auto"><table className="w-full text-sm">
+            <div className="overflow-x-auto"><table className="matrix w-full text-sm">
               <thead className="bg-[#FAFAFC]"><tr><th className="px-4 py-2.5" />{ROLES.map((r) => <th key={r.n} scope="col" className="px-1.5 py-2.5 text-xs font-semibold" style={{ color: r.c }}>{r.n}</th>)}</tr></thead>
               <tbody>{CAN.map(([t, v]) => <tr key={t}><th scope="row" className="text-left px-4 py-2.5 border-t border-line font-medium">{t}</th>{v.map((x, i) => <td key={i} className="text-center border-t border-line">{x ? <Check aria-label="Yes" className="size-[18px] text-ok inline" strokeWidth={2.6} /> : <span aria-label="No" className="text-line-strong">–</span>}</td>)}</tr>)}</tbody>
             </table></div>

@@ -36,7 +36,25 @@ export default function Applications() {
           <label className="flex items-center gap-2 h-9 px-2.5 rounded-lg border border-line w-full sm:w-72"><Search className="size-4 text-faint" /><input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search applications" placeholder="Search charity, reference, person" className="flex-1 outline-none text-sm" /></label>
           <div className="flex gap-2"><Button size="sm">Export</Button><Button size="sm">Columns</Button></div>
         </div>
-        <div className="overflow-x-auto"><table className="w-full text-sm">
+        <ul className="md:hidden">
+          {rows.map((a) => {
+            const cm = people[a.owner]; const st = STAGES.indexOf(a.stage) + 1;
+            return (
+              <li key={a.id} className="border-t border-line">
+                <Link href={`/admin/applications/${a.id}`} className="flex gap-3 px-4 py-3.5 active:bg-soft">
+                  <span className="size-10 rounded-[10px] text-white text-xs font-semibold flex items-center justify-center flex-none" style={{ background: a.color }}>{a.initials}</span>
+                  <span className="flex-1 min-w-0 flex flex-col gap-1.5">
+                    <span className="flex items-start justify-between gap-2"><span className="font-semibold leading-snug">{a.org}</span><Avatar name={cm.name} color={cm.color} size={22} /></span>
+                    <span className="inline-flex gap-1.5 items-center text-[13px]"><span className="size-2 rounded-full" style={{ background: stageColor[a.stage] }} />{a.stage}<span className="text-faint tabular">{st}/7</span><span className="text-faint">· {a.regulator}</span></span>
+                    <span className="flex items-center justify-between gap-2"><span className="text-[13px] text-muted truncate">{a.next}</span><Chip tone={a.dueTone}>{a.due}</Chip></span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+          {rows.length === 0 && <li className="px-4 py-10 text-center text-muted border-t border-line">No applications match.</li>}
+        </ul>
+        <div className="hidden md:block overflow-x-auto"><table className="w-full text-sm">
           <thead className="bg-[#FAFAFC]"><tr>{["Charity", "Stage", "Next action", "Case manager", "Package", "Paid", "Updated"].map((h, i) => <th key={h} scope="col" className={cx("px-4 py-2.5 text-xs font-semibold uppercase tracking-[.04em] text-muted whitespace-nowrap", i === 6 ? "text-right" : "text-left")}>{h}</th>)}</tr></thead>
           <tbody>
             {rows.map((a) => {
