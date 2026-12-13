@@ -21,9 +21,9 @@ export const areaLabels: Record<Area, string> = {
 /** Which areas each staff role can open. */
 export const areaAccess: Record<StaffRole, Area[]> = {
   super_admin: ["desk", "assist", "pipeline", "enquiries", "applications", "inbox", "compliance", "quotes", "finance", "partners", "users", "settings", "assist_settings"],
-  case_officer: ["desk", "assist", "pipeline", "enquiries", "applications", "inbox", "quotes"],
+  case_officer: ["desk", "assist", "pipeline", "enquiries", "applications", "inbox", "quotes", "settings"],
   compliance: ["desk", "assist", "pipeline", "applications", "inbox", "compliance", "settings"],
-  finance: ["desk", "assist", "applications", "quotes", "finance", "partners"],
+  finance: ["desk", "assist", "applications", "quotes", "finance", "partners", "settings"],
 };
 
 /** How much of the applications list each role sees. */
@@ -39,13 +39,6 @@ export const appTabAccess: Record<StaffRole, AppTab[]> = {
   finance: ["Overview", "Payments"],
 };
 
-/** Settings tabs each role can change. */
-export const settingsTabAccess: Record<StaffRole, string[]> = {
-  super_admin: ["Packages and prices", "Services", "Offers", "Checklists", "Regulator rules", "Document templates", "Email templates", "Team and notifications"],
-  compliance: ["Checklists", "Regulator rules", "Document templates"],
-  case_officer: [],
-  finance: [],
-};
 
 /** Actions on an application. */
 export const actionAccess = {

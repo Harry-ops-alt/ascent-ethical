@@ -26,7 +26,7 @@ Switch to **Sarah · Case Officer**.
 - **Applications** → Northside: every tab, **Ask Assist**, **Drafting** (accept the AI suggestion), **Regulator** → **Record outcome**.
 - **Applications** → Kirkstall Youth Trust: the early "awaiting deposit" view; **Payments** → Take a payment.
 - **Compliance**: mark the last checks and see **Approve and lock** unlock.
-- **Settings** (as Harun): Services catalogue, Regulator rules (all marked "to check"), Document templates, Email templates with a live preview of every client email, Team and notifications.
+- **Settings** (as Harun): one page of cards grouped like One Grain: Before launch (go-live checklist), Your settings, Business, Sales and pricing, Applications and compliance, Data and records. Each card shows its status. Pin any card to add it to the menu under Shortcuts. Other roles only see the cards that are theirs.
 
 ## 4. Other roles (1 min)
 Each staff role gets its own menu. Case officers see only their own applications; Finance sees status and payments only; Compliance can edit checklists, rules and templates but not prices. Opening a page outside your role by link shows a "no access" screen. The full matrix is in **Users and roles**.

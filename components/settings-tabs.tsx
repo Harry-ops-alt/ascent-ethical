@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { ExternalLink, FileText, Lock, MessageSquare, Mail, Bell } from "lucide-react";
-import { Button, Chip, Field, Input, Panel, Select, Th, Td, cx, type Tone } from "./ui";
+import { Button, Chip, Field, Input, Panel, Select, Th, Td, TickList, cx, type Tone } from "./ui";
+import { GripVertical } from "lucide-react";
 import { Toggle } from "./choice";
 import { EmailPreview } from "./email-preview";
 import { catalogue } from "@/lib/catalogue";
@@ -191,6 +192,44 @@ export function TeamTab() {
           </tbody>
         </table>
       </section>
+    </div>
+  );
+}
+
+export function PackagesTab() {
+  return (
+    <div className="grid grid-cols-1 [&>*]:min-w-0 md:grid-cols-3 gap-5">
+        {[["Silver", "£650", "Pay in full or 2 instalments", ["Eligibility check", "Governing document", "Full application written for you", "Email support"], "#8A8FA3"], ["Gold", "£1,400", "Pay in full or 3 instalments", ["Everything in Silver", "Named case officer", "Trustee checks done for you", "Bank account guidance"], "#C9A227"], ["Platinum", "£2,400", "Pay in full or 3 instalments", ["Everything in Gold", "Gift Aid set-up included", "First year accounts", "Priority drafting"], "#1E1850"]].map(([n, p, ins, f, c]) => (
+          <section key={n as string} className="bg-white border border-line rounded-card shadow-card p-5 flex flex-col gap-3.5" style={{ borderTop: `4px solid ${c}` }}>
+            <h3 className="text-lg font-semibold">{n as string}</h3>
+            <Field label="Price"><Input defaultValue={p as string} /></Field>
+            <Field label="Instalments"><Select options={[ins as string]} /></Field>
+            <TickList className="text-sm" items={f as string[]} />
+            <label className="flex items-center gap-2.5 text-sm"><Toggle initial label={`Show ${n} on website`} />Shown on website</label>
+          </section>
+        ))}
+      </div>
+  );
+}
+
+export function OffersTab() {
+  return (
+    <Panel title="Existing-client offer">
+        <label className="flex items-center gap-2.5 text-sm"><Toggle initial label="Offer active" />Offer active</label>
+        <div className="grid sm:grid-cols-3 gap-3"><Field label="Discount"><Input defaultValue="25%" /></Field><Field label="Applies to"><Input defaultValue="Website, donations, Gift Aid, finance" /></Field><Field label="Eligible for"><Input defaultValue="12 months after registration" /></Field></div>
+        <p className="text-sm text-muted">Shown on the client Services page as &ldquo;25% off everything below&rdquo;.</p>
+      </Panel>
+  );
+}
+
+export function ChecklistsTab() {
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap gap-2">{["CIO Foundation · England and Wales", "CIO Association · England and Wales", "SCIO · Scotland", "Charitable company · all nations", "Trust · all nations", "Unincorporated association"].map((c, i) => <span key={c} className={cx("px-3 py-1.5 rounded-full border text-[13px] font-semibold", i === 0 ? "bg-navy text-white border-navy" : "bg-white border-line")}>{c}</span>)}</div>
+      <Panel title="Application checklist · CIO Foundation, England and Wales">
+        {[["Charity name and purposes", "Form"], ["Trustee details and declarations", "Each trustee"], ["Photo ID for each trustee", "Upload"], ["Proof of address", "Upload"], ["Governing document", "We draft"], ["Bank details or first accounts", "Upload"]].map(([t, k]) => <div key={t} className="flex items-center gap-2.5 py-2 border-b border-line last:border-0"><GripVertical className="size-4 text-faint" /><span className="flex-1 text-sm">{t}</span><Chip>{k}</Chip><Button size="sm" variant="ghost">Edit</Button></div>)}
+        <div><Button>Add a step</Button></div>
+      </Panel>
     </div>
   );
 }

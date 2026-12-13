@@ -23,6 +23,7 @@ export default function Users() {
           </div>
         ); })}
       </section>
+      <div id="roles" className="scroll-mt-20 -mb-5" />
       <RoleMatrixMobile />
       <section className="max-md:hidden bg-white border border-line rounded-card shadow-card overflow-x-auto">
         <div className="px-5 py-4 border-b border-line"><h2 className="text-[15px] font-semibold">What each role can open</h2><p className="text-[13px] text-muted">The menu changes to match. Switch roles with the button in the bottom corner to see it.</p></div>

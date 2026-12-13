@@ -11,6 +11,9 @@ import { Avatar, LogoMark, Wordmark, cx } from "./ui";
 import { useRole } from "@/lib/role";
 import { CommandBar } from "./assist-ui";
 import { areaForPath, asStaff, canOpen, areaLabels } from "@/lib/permissions";
+import { usePins } from "@/lib/pins";
+import { settingByKey, settingHref } from "@/lib/settings-registry";
+import { SettingIcon } from "./setting-icon";
 import { Lock } from "lucide-react";
 
 type NavItem = { label: string; href: string; icon: typeof Home; badge?: string; exact?: boolean };
@@ -50,10 +53,27 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
   const groups = adminGroups
     .map((g) => ({ ...g, items: g.items.filter((it) => canOpen(staff, areaForPath(it.href))) }))
     .filter((g) => g.items.length > 0);
+  const { pins } = usePins();
+  const shortcuts = pins.map(settingByKey).filter((x) => x && x.roles.includes(staff)).map((x) => x!);
   return (
     <nav aria-label="Admin" className="flex flex-col gap-px">
+      {shortcuts.length > 0 && (
+        <div className="order-1">
+          <p className="mx-2.5 mt-3.5 mb-1 text-[11px] font-semibold uppercase tracking-[.08em] text-faint">Shortcuts</p>
+          {shortcuts.map((it) => {
+            const href = settingHref(it);
+            const on = path === href.split("#")[0];
+            return (
+              <Link key={it.key} href={href} onClick={onNavigate} aria-current={on ? "page" : undefined}
+                className={cx("flex items-center gap-2.5 px-2.5 py-[7px] rounded-lg text-sm", on ? "bg-tint text-navy font-semibold" : "text-body font-medium hover:bg-soft")}>
+                <SettingIcon name={it.icon} className="size-[18px]" /><span className="flex-1 truncate">{it.title}</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
       {groups.map((g) => (
-        <div key={g.title}>
+        <div key={g.title} className={g.title === "You" ? "order-0" : "order-2"}>
           <p className="mx-2.5 mt-3.5 mb-1 text-[11px] font-semibold uppercase tracking-[.08em] text-faint">{g.title}</p>
           {g.items.map((it) => {
             const on = isActive(path, it);

@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { ChevronDown, Lock } from "lucide-react";
 import { Toggle } from "./choice";
+import { settingsFor } from "@/lib/settings-registry";
 import { cx } from "./ui";
-import { areaAccess, areaLabels, applicationScope, appTabAccess, settingsTabAccess, staffRoles, type Area, type StaffRole } from "@/lib/permissions";
+import { areaAccess, areaLabels, applicationScope, appTabAccess, staffRoles, type Area, type StaffRole } from "@/lib/permissions";
 
 const names: Record<StaffRole, string> = { super_admin: "Super Admin", case_officer: "Case Officer", compliance: "Compliance", finance: "Finance" };
 /** Who holds each role (from Users). */
@@ -54,7 +55,7 @@ export function RoleMatrixMobile() {
       <div className="border-t border-line bg-soft/60 px-4 py-3.5 flex flex-col gap-2 text-sm">
         <div className="flex justify-between gap-3"><span className="text-muted">Applications they see</span><span className="font-semibold text-right first-letter:uppercase">{applicationScope[role]}</span></div>
         <div className="flex justify-between gap-3"><span className="text-muted">Application tabs</span><span className="font-semibold text-right">{tabs.length === 8 ? "All" : tabs.length === 7 && !tabs.includes("Audit log") ? "All except audit log" : tabs.join(", ")}</span></div>
-        <div className="flex justify-between gap-3"><span className="text-muted">Settings they can change</span><span className="font-semibold text-right">{settingsTabAccess[role].length === 8 ? "All" : settingsTabAccess[role].length ? settingsTabAccess[role].join(", ") : "None"}</span></div>
+        <div className="flex justify-between gap-3"><span className="text-muted">Settings they can change</span><span className="font-semibold text-right">{(() => { const own = ["signin", "mynotifications", "profile"]; const list = settingsFor(role).filter((x) => !own.includes(x.key)); return role === "super_admin" ? "All" : list.length ? list.map((x) => x.title).join(", ") : "Only their own"; })()}</span></div>
       </div>
       <p className="px-4 py-3 border-t border-line text-[13px] text-muted">{role === "super_admin" ? "Super Admin always has everything, so these can't be switched off. " : ""}ID documents are only visible to the case manager and compliance. Every view is logged.</p>
     </section>
