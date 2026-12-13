@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
-import { Lock } from "lucide-react";
+import { ChevronDown, Lock } from "lucide-react";
 import { Toggle } from "./choice";
 import { cx } from "./ui";
 import { areaAccess, areaLabels, applicationScope, appTabAccess, settingsTabAccess, staffRoles, type Area, type StaffRole } from "@/lib/permissions";
 
 const names: Record<StaffRole, string> = { super_admin: "Super Admin", case_officer: "Case Officer", compliance: "Compliance", finance: "Finance" };
+/** Who holds each role (from Users). */
+const staffRoleUsers: Record<StaffRole, string> = { super_admin: "1 person", case_officer: "2 people", compliance: "1 person", finance: "1 person" };
+
 const groups: { title: string; areas: Area[] }[] = [
   { title: "You", areas: ["desk", "assist"] },
   { title: "Work", areas: ["pipeline", "enquiries", "applications", "inbox", "compliance"] },
@@ -22,12 +25,16 @@ export function RoleMatrixMobile() {
     <section className="md:hidden bg-white border border-line rounded-card shadow-card overflow-hidden">
       <div className="px-4 pt-4 pb-3 flex flex-col gap-3">
         <div><h2 className="text-[15px] font-semibold">What each role can open</h2><p className="text-[13px] text-muted">Pick a role. The menu changes to match.</p></div>
-        <div role="tablist" aria-label="Role" className="grid grid-cols-2 gap-1.5 p-1 bg-[#EEF0F4] rounded-[10px]">
-          {staffRoles.map((r) => (
-            <button key={r} role="tab" aria-selected={r === role} onClick={() => setRole(r)}
-              className={cx("h-10 rounded-lg text-[13px] font-semibold", r === role ? "bg-white text-navy shadow-card" : "text-muted")}>{names[r]}</button>
-          ))}
-        </div>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-[13px] font-semibold">Role</span>
+          <span className="relative">
+            <select value={role} onChange={(e) => setRole(e.target.value as StaffRole)}
+              className="w-full h-12 appearance-none rounded-[10px] border border-line bg-white pl-3.5 pr-10 text-[15px] font-semibold text-ink">
+              {staffRoles.map((r) => <option key={r} value={r}>{names[r]} · {staffRoleUsers[r]}</option>)}
+            </select>
+            <ChevronDown className="size-4 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          </span>
+        </label>
         <p className="text-[13px] text-muted"><strong className="text-ink">{names[role]}</strong> can open {count} of {Object.keys(areaLabels).length} areas.</p>
       </div>
       {groups.map((g) => (
