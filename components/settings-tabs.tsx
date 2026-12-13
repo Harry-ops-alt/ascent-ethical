@@ -15,6 +15,7 @@ export function ServicesTab() {
   const kinds = ["Registration", "Set-up (one-off)", "Ongoing (monthly)"] as const;
   return (
     <div className="flex flex-col gap-5">
+      <div className="rounded-card border border-warn-line bg-warn-bg p-4 text-sm"><strong>Prices are placeholders.</strong> Real prices are still to agree. The list of services is from the business plan.</div>
       <p className="text-sm text-muted">Everything we sell. Prices here fill the quote builder and the client Services page. Lead-generator commission only applies to registration work.</p>
       {kinds.map((k) => (
         <section key={k} className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
@@ -164,6 +165,7 @@ const events: [string, boolean, boolean, boolean][] = [
 export function TeamTab() {
   return (
     <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5 items-start">
+      <div className="lg:col-span-2 rounded-card border border-warn-line bg-warn-bg p-4 text-sm"><strong>Proposed, not agreed yet.</strong> The response times below are suggestions. Two-step sign-in for staff and the 30-day ID deletion are agreed.</div>
       <Panel title="Service levels" sub="SLA timers on every application. Breaches show red on the pipeline.">
         {[["Reply to a client message", "1 working day"], ["Check an uploaded document", "1 working day"], ["Compliance review", "2 working days"], ["Submit after final sign-off", "1 working day"], ["Answer a regulator query", "5 working days or their deadline"]].map(([k, v]) => (
           <div key={k} className="flex items-center justify-between gap-3 text-sm"><span>{k}</span><Select className="!w-56" defaultValue={v} options={[v, "Same day", "2 working days", "3 working days"]} aria-label={k} /></div>
@@ -172,7 +174,7 @@ export function TeamTab() {
       </Panel>
       <Panel title="Assigning applications">
         <Field label="New applications go to"><Select options={["The case manager who ran the consultation", "Round robin across case officers", "Unassigned, a partner picks"]} /></Field>
-        <Field label="Second approval for recorded bank transfers"><Select options={["Finance, then a partner", "Any Finance user"]} /></Field>
+        <Field label="Second approval for recorded bank transfers"><Select options={["A second Finance person"]} /></Field>
         <div className="flex items-center justify-between gap-3 text-sm rounded-lg bg-soft px-3 py-2.5"><span className="inline-flex items-center gap-2"><Lock className="size-4 text-faint" />Two-factor sign-in for all staff</span><Chip tone="ok">Always on</Chip></div>
         <div className="flex items-center justify-between gap-3 text-sm rounded-lg bg-soft px-3 py-2.5"><span className="inline-flex items-center gap-2"><Lock className="size-4 text-faint" />ID documents deleted after registration</span><Chip tone="ok">30 days</Chip></div>
       </Panel>
@@ -198,6 +200,8 @@ export function TeamTab() {
 
 export function PackagesTab() {
   return (
+    <div className="flex flex-col gap-5">
+    <div className="rounded-card border border-warn-line bg-warn-bg p-4 text-sm"><strong>Placeholder prices.</strong> Silver, Gold and Platinum prices and contents are still to agree. Your plan gives £1,500 to £3,000 as the indicative registration fee.</div>
     <div className="grid grid-cols-1 [&>*]:min-w-0 md:grid-cols-3 gap-5">
         {[["Silver", "£650", "Pay in full or 2 instalments", ["Eligibility check", "Governing document", "Full application written for you", "Email support"], "#8A8FA3"], ["Gold", "£1,400", "Pay in full or 3 instalments", ["Everything in Silver", "Named case officer", "Trustee checks done for you", "Bank account guidance"], "#C9A227"], ["Platinum", "£2,400", "Pay in full or 3 instalments", ["Everything in Gold", "Gift Aid set-up included", "First year accounts", "Priority drafting"], "#1E1850"]].map(([n, p, ins, f, c]) => (
           <section key={n as string} className="bg-white border border-line rounded-card shadow-card p-5 flex flex-col gap-3.5" style={{ borderTop: `4px solid ${c}` }}>
@@ -209,6 +213,7 @@ export function PackagesTab() {
           </section>
         ))}
       </div>
+    </div>
   );
 }
 
@@ -216,7 +221,7 @@ export function OffersTab() {
   return (
     <Panel title="Existing-client offer">
         <label className="flex items-center gap-2.5 text-sm"><Toggle initial label="Offer active" />Offer active</label>
-        <div className="grid sm:grid-cols-3 gap-3"><Field label="Discount"><Input defaultValue="25%" /></Field><Field label="Applies to"><Input defaultValue="Website, donations, Gift Aid, finance" /></Field><Field label="Eligible for"><Input defaultValue="12 months after registration" /></Field></div>
+        <div className="grid sm:grid-cols-3 gap-3"><Field label="Discount"><Input defaultValue="25%" /></Field><Field label="Applies to" help="Which services, and any cap, are still to agree"><Input defaultValue="All set-up and ongoing services" /></Field><Field label="Eligible for"><Input defaultValue="12 months after registration" /></Field></div>
         <p className="text-sm text-muted">Shown on the client Services page as &ldquo;25% off everything below&rdquo;.</p>
       </Panel>
   );

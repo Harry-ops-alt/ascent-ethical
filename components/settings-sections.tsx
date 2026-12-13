@@ -5,16 +5,21 @@ import { Avatar, Button, Chip, Field, Input, Panel, Select, Textarea, cx, type T
 import { Toggle } from "./choice";
 import { useRole } from "@/lib/role";
 
+/** Flags values that are suggestions, not decisions. Listed in the PRD's open questions. */
+export function Proposed({ children }: { children: React.ReactNode }) {
+  return <div className="rounded-card border border-warn-line bg-warn-bg p-4 text-sm"><strong>Proposed, not agreed yet.</strong> {children}</div>;
+}
+
 /* ---------- Before launch ---------- */
 const golive: { group: string; items: [string, boolean, string?][] }[] = [
   { group: "Business and legal", items: [
     ["Ascent Ethical Ltd registered at Companies House (no. 13769315)", true],
     ["Partnership terms agreed by all partners", true],
-    ["Partnership agreement signed", false, "Fillable PDF sent 13 Dec"],
+    ["Partnership agreement signed", false, "Fillable PDF ready to sign"],
     ["Trade mark search for ‘Ascent Ethical’", false, "To check"],
     ["Domain name secured", false],
-    ["Data protection registration with the ICO", false, "To check what's required"],
-    ["Professional indemnity insurance", false, "To check"],
+    ["Pay the ICO data protection fee", false, "Required unless exempt. Use the ICO fee checker"],
+    ["Professional indemnity insurance", false, "To check with a broker"],
     ["Terms of business and privacy notice written", false, "Must state: no fundraising or marketing work"],
   ] },
   { group: "Regulator facts and content", items: [
@@ -32,7 +37,7 @@ const golive: { group: string; items: [string, boolean, string?][] }[] = [
     ["Email domain verified for sending", false],
   ] },
   { group: "Team", items: [
-    ["Every staff member has two-step sign-in on", false, "Priya pending"],
+    ["Every staff member has two-step sign-in on", false],
     ["Roles and permissions agreed by the partners", false],
   ] },
 ];
@@ -133,7 +138,7 @@ export function CompanySection() {
       <Panel title="The company" sub="Shown on quotes, invoices, emails and the website footer.">
         <Field label="Registered name"><Input defaultValue="Ascent Ethical Ltd" /></Field>
         <div className="grid grid-cols-2 gap-3"><Field label="Company number"><Input defaultValue="13769315" /></Field><Field label="VAT number"><Input placeholder="Not VAT registered" /></Field></div>
-        <Field label="ICO registration number" help="To check: whether the business needs to register and pay the data protection fee."><Input placeholder="Add once registered" /></Field>
+        <Field label="ICO registration number" help="Businesses that process personal data must pay the ICO fee unless exempt. Check at ico.org.uk/fee-checker."><Input placeholder="Add once registered" /></Field>
         <Field label="Registered office"><Textarea rows={2} placeholder="Registered office address" /></Field>
       </Panel>
       <Panel title="Contact details">
@@ -148,18 +153,19 @@ export function CompanySection() {
 
 export function ApprovalsSection() {
   const rules: [string, string, string][] = [
-    ["Bank transfer recorded by staff", "Finance, then a partner", "Any amount"],
-    ["Refund to a client", "Both partners", "Over £500"],
-    ["Partner commission payout", "Finance, then a partner", "Any amount"],
+    ["Bank transfer recorded by staff", "A second Finance person", "Any amount"],
+    ["Refund to a client", "Super Admin", "Any amount"],
+    ["Partner commission payout", "A second Finance person", "Any amount"],
     ["Quote with a discount", "A partner", "Over 10% off"],
     ["Writing off an unpaid invoice", "Both partners", "Any amount"],
   ];
   return (
     <div className="flex flex-col gap-5">
+      <Proposed>From the PRD: recorded bank transfers need a second Finance approval, and refunds need the Super Admin. The rules for payouts, discounts and write-offs are suggestions.</Proposed>
       <section className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
         <table className="stack w-full text-sm">
           <thead><tr>{["What", "Who approves", "When"].map((h) => <th key={h} className="text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-[.06em] text-faint">{h}</th>)}</tr></thead>
-          <tbody>{rules.map(([w, who, when]) => <tr key={w} className="border-t border-line"><td className="px-5 py-3 font-semibold">{w}</td><td className="px-5 py-3"><Select className="!w-56" defaultValue={who} options={[who, "A partner", "Both partners", "Finance, then a partner"].filter((x, i, a) => a.indexOf(x) === i)} aria-label={`${w}: who approves`} /></td><td className="px-5 py-3"><Input className="!w-36" defaultValue={when} aria-label={`${w}: when`} /></td></tr>)}</tbody>
+          <tbody>{rules.map(([w, who, when]) => <tr key={w} className="border-t border-line"><td className="px-5 py-3 font-semibold">{w}</td><td className="px-5 py-3"><Select className="!w-56" defaultValue={who} options={[who, "A second Finance person", "Super Admin", "A partner", "Both partners"].filter((x, i, a) => a.indexOf(x) === i)} aria-label={`${w}: who approves`} /></td><td className="px-5 py-3"><Input className="!w-36" defaultValue={when} aria-label={`${w}: when`} /></td></tr>)}</tbody>
         </table>
       </section>
       <p className="text-sm text-muted">The person who asked can never be the one who approves. Every approval is in the audit log. Refunds also claw back any partner commission in full.</p>
@@ -170,36 +176,43 @@ export function ApprovalsSection() {
 /* ---------- Sales ---------- */
 export function QuotesSection() {
   return (
+    <div className="flex flex-col gap-5">
+    <Proposed>Quote validity (14 days) and the 3-day reminder are from the PRD. The deposit split and which payment plans we offer are open questions.</Proposed>
     <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5 items-start">
       <Panel title="Defaults for new quotes" sub="Staff can change these on each quote.">
-        <div className="grid grid-cols-2 gap-3"><Field label="Deposit"><Input defaultValue="30%" /></Field><Field label="Quote valid for"><Select options={["14 days", "7 days", "30 days"]} /></Field></div>
-        <Field label="Milestones after the deposit"><Select options={["At compliance sign-off, then on submission", "On submission only", "Monthly instalments"]} /></Field>
+        <div className="grid grid-cols-2 gap-3"><Field label="Deposit" help="Proposed (PRD example): 30% deposit, 35% at sign-off, 35% at submission"><Input defaultValue="30%" /></Field><Field label="Quote valid for"><Select options={["14 days", "7 days", "30 days"]} /></Field></div>
+        <Field label="Milestones after the deposit"><Select options={["35% at compliance sign-off, 35% on submission", "On submission only", "Monthly instalments"]} /></Field>
         <Field label="Reminder if not opened"><Select options={["After 3 days", "After 2 days", "Off"]} /></Field>
         <p className="text-[13px] text-muted">Your fixed registration fee never goes up, however long it takes. Quotes say so.</p>
       </Panel>
       <Panel title="How clients can pay">
         {[["Card (Stripe)", true], ["Direct Debit (GoCardless)", true], ["Bank transfer, recorded by staff", true], ["Pay in instalments", true]].map(([t, on]) => <label key={t as string} className="flex items-center justify-between gap-3 text-sm">{t as string}<Toggle initial={on as boolean} label={t as string} /></label>)}
-        <p className="text-[13px] text-muted">Bank transfers need a second approval before they count as paid.</p>
+        <p className="text-[13px] text-muted">Bank transfers need a second Finance approval before they count as paid. Which payment plans to offer is still to agree.</p>
       </Panel>
+    </div>
     </div>
   );
 }
 
 export function CommissionSection() {
   return (
+    <div className="flex flex-col gap-5">
+    <Proposed>The rules on registration-only commission, earning as payments clear and full clawback are agreed. The default rate, reversal window, minimum payout and how often payouts happen are open questions.</Proposed>
     <div className="grid grid-cols-1 [&>*]:min-w-0 lg:grid-cols-2 gap-5 items-start">
-      <Panel title="Commission rules" sub="Each partner can have their own rate, set on their record.">
-        <Field label="Default rate"><Input defaultValue="15% of the registration fee" /></Field>
+      <Panel title="Commission rules" sub="Finance can set each partner's own rate on their record.">
+        <Field label="Default rate" help="To agree"><Input defaultValue="15% of the registration fee" /></Field>
         <Field label="Paid on"><Input defaultValue="Registration work only, never on extra services" disabled /></Field>
         <Field label="When it's earned"><Input defaultValue="Bit by bit, as each client payment clears" disabled /></Field>
         <Field label="If a client is refunded"><Input defaultValue="Commission is clawed back in full from future payouts" disabled /></Field>
       </Panel>
       <Panel title="Referrals and payouts">
-        <Field label="Two partners refer the same client"><Select options={["First referral link used wins", "First to register the lead wins", "A partner decides"]} /></Field>
-        <Field label="Referral link lasts"><Select options={["90 days", "60 days", "180 days"]} /></Field>
-        <Field label="Payouts"><Select options={["Monthly, recorded by Finance", "Quarterly, recorded by Finance"]} /></Field>
-        <p className="text-[13px] text-muted">Payouts are made by hand for now, with a second approval.</p>
+        <Field label="Two partners refer the same client"><Input defaultValue="The first valid referral wins. An admin can override it, with a reason" disabled /></Field>
+        <Field label="Commission held before it can be paid" help="Proposed: 14 days, in case a payment is reversed"><Input defaultValue="14 days" /></Field>
+        <Field label="Minimum payout" help="Proposed"><Input defaultValue="£50" /></Field>
+        <Field label="Payouts" help="To agree"><Select options={["Monthly, recorded by Finance", "Quarterly, recorded by Finance"]} /></Field>
+        <p className="text-[13px] text-muted">Finance records payouts by hand for now. Automatic payouts can come later.</p>
       </Panel>
+    </div>
     </div>
   );
 }
@@ -209,18 +222,18 @@ export function RetentionSection() {
   const rows: [string, string, Tone][] = [
     ["Trustee photo ID", "Deleted 30 days after registration", "ok"],
     ["Application documents", "Kept while the client is with us, then 6 years", "warn"],
-    ["Payment records", "6 years after the end of the financial year", "warn"],
+    ["Payment and accounting records", "6 years from the end of the company financial year they relate to", "ok"],
     ["Enquiries that didn't go ahead", "Deleted after 12 months", "warn"],
     ["Messages", "Kept with the application", "warn"],
     ["Audit log", "Kept for good", "ok"],
   ];
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-card border border-warn-line bg-warn-bg p-4 text-sm">Periods marked amber are suggestions <strong>to check</strong> with a data protection or legal adviser before launch.</div>
+      <Proposed>The 30-day ID deletion is agreed and the 6-year rule for accounting records comes from GOV.UK. The periods marked &ldquo;To check&rdquo; are suggestions to agree with a data protection adviser.</Proposed>
       <section className="bg-white border border-line rounded-card shadow-card overflow-x-auto">
         <table className="stack w-full text-sm">
           <thead><tr>{["Record", "How long we keep it", ""].map((h) => <th key={h} className="text-left px-5 py-2.5 text-xs font-semibold uppercase tracking-[.06em] text-faint">{h}</th>)}</tr></thead>
-          <tbody>{rows.map(([r, k, t]) => <tr key={r} className="border-t border-line"><td className="px-5 py-3 font-semibold">{r}</td><td className="px-5 py-3"><Input defaultValue={k} aria-label={`${r}: how long`} /></td><td className="px-5 py-3"><Chip tone={t}>{t === "ok" ? "Set" : "To check"}</Chip></td></tr>)}</tbody>
+          <tbody>{rows.map(([r, k, t]) => <tr key={r} className="border-t border-line"><td className="px-5 py-3 font-semibold">{r}</td><td className="px-5 py-3"><Input defaultValue={k} aria-label={`${r}: how long`} /></td><td className="px-5 py-3"><Chip tone={t}>{t === "ok" ? "Agreed" : "To check"}</Chip></td></tr>)}</tbody>
         </table>
       </section>
       <Panel title="Where data is kept"><p className="text-sm">All data and documents are stored in the UK or EU, encrypted. Clients can ask for a copy of their data or for it to be deleted from their Account page.</p></Panel>
