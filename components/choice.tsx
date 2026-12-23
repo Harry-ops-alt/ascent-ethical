@@ -30,10 +30,10 @@ export function ChoiceTiles({ options, multi, initial = [], cols = 2, onChange }
   );
 }
 
-export function Toggle({ initial = false, label, onChange }: { initial?: boolean; label: string; onChange?: (on: boolean) => void }) {
+export function Toggle({ initial = false, label, onChange, name, disabled }: { initial?: boolean; label: string; onChange?: (on: boolean) => void; name?: string; disabled?: boolean }) {
   const [on, setOn] = useState(initial);
   return (
-    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => { setOn(!on); onChange?.(!on); }} className={cx("relative w-10 h-6 rounded-full flex-none transition-colors", on ? "bg-navy" : "bg-[#D4D7E0]")}>
+    <button type="button" role="switch" aria-checked={on} aria-label={label} data-toggle={name} disabled={disabled} onClick={() => { setOn(!on); onChange?.(!on); }} className={cx("relative w-10 h-6 rounded-full flex-none transition-colors", on ? "bg-navy" : "bg-[#D4D7E0]")}>
       <span className={cx("absolute top-[3px] size-[18px] rounded-full bg-white shadow transition-all", on ? "left-[19px]" : "left-[3px]")} />
     </button>
   );
