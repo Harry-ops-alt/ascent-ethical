@@ -11,7 +11,7 @@ import { safeNext } from "@/lib/safe-next";
 export function SignInView({ live }: { live: boolean }) {
   const [sent, setSent] = useState("");
   const [expired, setExpired] = useState(false);
-  const [notice, setNotice] = useState<"" | "failed" | "signed_out" | "no_account">("");
+  const [notice, setNotice] = useState<"" | "failed" | "signed_out" | "no_account" | "not_invited">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [next, setNext] = useState("/portal");
@@ -22,7 +22,7 @@ export function SignInView({ live }: { live: boolean }) {
     const hash = window.location.hash;
     setNext(safeNext(q.get("next")));
     setExpired(q.has("expired") || hash.includes("otp_expired"));
-    setNotice(q.has("failed") ? "failed" : q.has("signed_out") ? "signed_out" : q.has("no_account") ? "no_account" : "");
+    setNotice(q.has("failed") ? "failed" : q.has("signed_out") ? "signed_out" : q.has("no_account") ? "no_account" : q.has("not_invited") ? "not_invited" : "");
   }, []);
 
   const redirectTo = () => `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
@@ -90,6 +90,7 @@ export function SignInView({ live }: { live: boolean }) {
                 {notice === "signed_out" && <Alert tone="ok" title="You've signed out">See you next time.</Alert>}
                 {notice === "failed" && <Alert tone="bad" title="That didn't work">Something went wrong signing you in. Please ask for a new link.</Alert>}
                 {notice === "no_account" && <Alert tone="warn" title="You're signed in, but there's nothing here yet">We couldn&apos;t find an application for your account. Your case manager can invite you.</Alert>}
+                {notice === "not_invited" && <Alert tone="warn" title="We couldn't find your account">That Microsoft or Google account isn&apos;t one we&apos;ve invited. Sign in with the email address your invitation went to, or ask your case manager to invite this one.</Alert>}
                 <Field label="Email address" error={error || undefined}><Input name="email" type="email" autoComplete="email" placeholder="you@yourcharity.org" className="h-12 text-base" aria-invalid={!!error} /></Field>
                 <button disabled={busy} className="h-12 rounded-[10px] bg-navy text-white font-semibold disabled:opacity-60">{busy ? "Sending…" : "Email me a sign-in code"}</button>
                 <p className="flex gap-2 text-sm text-muted"><Lock className="size-4 flex-none text-faint mt-0.5" />No password needed. We&apos;ll email you a 6-digit code that works for 15 minutes.</p>
