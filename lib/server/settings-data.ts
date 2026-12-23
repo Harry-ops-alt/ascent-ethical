@@ -58,7 +58,10 @@ export async function loadAudit(filter: string, limit = 100): Promise<AuditRow[]
     const detail = e.entity === "settings" ? ` (${String(e.entity_id ?? "").replace(/_/g, " ")})`
       : e.entity === "role_permissions" ? ` (${String(after.role ?? "").replace("_", " ")}: ${String(after.area ?? "")} ${after.allowed ? "on" : "off"})`
       : e.entity === "staff_members" && after.role ? ` (${String(after.role).replace("_", " ")}${after.active === false ? ", no access" : ""})`
-      : e.action === "staff_invited" ? ` (${String(after.email ?? "")})` : "";
-    return { at: e.at, who: e.actor_id ? who.get(e.actor_id) ?? "Someone" : "System", action: e.action, entity: e.entity, summary: `${actionWords[e.action] ?? e.action}${entityWords[e.entity] ? " " + entityWords[e.entity] : ""}${detail}` };
+      : "";
+    const summary = e.action === "staff_invited"
+      ? `invited ${String(after.email ?? "a team member")} as ${String(after.role ?? "").replace("_", " ")}`
+      : `${actionWords[e.action] ?? e.action}${entityWords[e.entity] ? " " + entityWords[e.entity] : ""}${detail}`;
+    return { at: e.at, who: e.actor_id ? who.get(e.actor_id) ?? "Someone" : "System", action: e.action, entity: e.entity, summary };
   });
 }
