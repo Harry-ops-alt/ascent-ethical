@@ -8,7 +8,7 @@
 | 4 | `staging` branch deployed at ascent-ethical-staging.vercel.app with the Preview keys | Done |
 | 5 | GitHub Actions: type check, lint, tests, build on every pull request (`.github/workflows/checks.yml`). `main` and `staging` protected: pull request and passing checks required | Done |
 | 6 | Error monitoring (Sentry) and an uptime check on `/api/health` | Moved to Sprint 11. Vercel's logs cover staging until then |
-| 7 | Provider accounts: Stripe, GoCardless, Resend, ID check, e-signature | To do (partners) |
+| 7 | Provider accounts: Stripe, GoCardless, Resend, ID check, e-signature | Moved: each opened at least 4 weeks before the sprint that needs it (Resend before Sprint 2, Stripe before Sprint 4, ID check and e-signature before Sprint 7, GoCardless before Sprint 9) |
 
 ## Branches
 - Each change on its own branch, then a pull request into `staging`.
