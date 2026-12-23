@@ -57,6 +57,8 @@ export async function loadAudit(filter: string, limit = 100): Promise<AuditRow[]
     const after = (e.after ?? {}) as Record<string, unknown>;
     const detail = e.entity === "settings" ? ` (${String(e.entity_id ?? "").replace(/_/g, " ")})`
       : e.entity === "role_permissions" ? ` (${String(after.role ?? "").replace("_", " ")}: ${String(after.area ?? "")} ${after.allowed ? "on" : "off"})`
+      : e.entity === "catalogue_items" ? ` (${String(after.name ?? "")}${after.default_price_pence != null ? `, £${(Number(after.default_price_pence) / 100).toLocaleString("en-GB")}` : ""}, ${String(after.status ?? "").replace("_", " ")})`
+      : e.entity === "rules" ? ` (${String(after.rule_key ?? "").replace(/_/g, " ")}, ${String(after.jurisdiction ?? "all").replace(/_/g, " ")}${after.needs_check === false ? ", checked" : ", to check"})`
       : e.entity === "staff_members" && after.role ? ` (${String(after.role).replace("_", " ")}${after.active === false ? ", no access" : ""})`
       : "";
     const summary = e.action === "staff_invited"
@@ -64,4 +66,19 @@ export async function loadAudit(filter: string, limit = 100): Promise<AuditRow[]
       : `${actionWords[e.action] ?? e.action}${entityWords[e.entity] ? " " + entityWords[e.entity] : ""}${detail}`;
     return { at: e.at, who: e.actor_id ? who.get(e.actor_id) ?? "Someone" : "System", action: e.action, entity: e.entity, summary };
   });
+}
+
+export type ServiceRow = { id: string; name: string; kind: string; price: string; note: string; status: string; commissionable: boolean };
+export async function loadServices(): Promise<ServiceRow[]> {
+  const db = await supabaseServer();
+  const { data } = await db.from("catalogue_items").select("id, name, kind, default_price_pence, price_note, status, commissionable").order("created_at");
+  return (data ?? []).map((r) => ({ id: r.id, name: r.name, kind: r.kind, price: r.default_price_pence == null ? "" : (r.default_price_pence / 100).toFixed(r.default_price_pence % 100 ? 2 : 0), note: r.price_note ?? "", status: r.status, commissionable: r.commissionable }));
+}
+
+export type RuleRow = { id: string; jurisdiction: string | null; key: string; value: Record<string, unknown>; source: string | null; needsCheck: boolean; checkedAt: string | null; checkedBy: string | null };
+export async function loadRules(): Promise<RuleRow[]> {
+  const db = await supabaseServer();
+  const { data } = await db.from("rules").select("id, jurisdiction, rule_key, value, source_url, needs_check, last_checked_at, checked_by").order("rule_key");
+  const who = await names((data ?? []).map((r) => r.checked_by ?? ""));
+  return (data ?? []).map((r) => ({ id: r.id, jurisdiction: r.jurisdiction, key: r.rule_key, value: (r.value ?? {}) as Record<string, unknown>, source: r.source_url, needsCheck: r.needs_check, checkedAt: r.last_checked_at, checkedBy: r.checked_by ? who.get(r.checked_by) ?? "Someone" : null }));
 }

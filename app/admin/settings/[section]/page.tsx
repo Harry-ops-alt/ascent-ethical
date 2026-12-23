@@ -3,7 +3,7 @@ import { hasSupabase } from "@/lib/supabase/env";
 import { getSession } from "@/lib/session";
 import { supabaseServer } from "@/lib/supabase/server";
 import { settingForms } from "@/lib/settings-schema";
-import { loadAudit, loadSetting } from "@/lib/server/settings-data";
+import { loadAudit, loadRules, loadServices, loadSetting } from "@/lib/server/settings-data";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         db.from("staff_members").select("job_title").eq("user_id", session.userId).maybeSingle(),
       ]);
       live = { kind: "profile", value: { full_name: p?.full_name ?? session.name, phone: p?.phone ?? "", job_title: st?.job_title ?? "", email: session.email, isStaff: true } };
+    } else if (section === "services") {
+      live = { kind: "services", rows: await loadServices(), canEdit: ["super_admin", "finance"].includes(session.staffRole) };
+    } else if (section === "rules") {
+      live = { kind: "rules", rows: await loadRules(), canEdit: ["super_admin", "compliance"].includes(session.staffRole) };
     } else if (section === "audit") {
       const filter = (await searchParams).filter ?? "all";
       live = { kind: "audit", rows: await loadAudit(filter), filter };
