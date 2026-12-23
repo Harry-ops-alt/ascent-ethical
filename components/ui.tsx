@@ -213,8 +213,8 @@ export const textareaCls = "w-full rounded-[10px] border border-line bg-white px
 export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cx(inputCls, props.className)} />;
 }
-export function Select({ options, defaultValue, className, ...rest }: { options: string[]; defaultValue?: string; className?: string } & React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select defaultValue={defaultValue} {...rest} className={cx(inputCls, "pr-8", className)}>{options.map((o) => <option key={o}>{o}</option>)}</select>;
+export function Select({ options, defaultValue, className, ...rest }: { options: (string | { value: string; label: string })[]; defaultValue?: string; className?: string } & React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return <select defaultValue={defaultValue} {...rest} className={cx(inputCls, "pr-8", className)}>{options.map((o) => typeof o === "string" ? <option key={o}>{o}</option> : <option key={o.value} value={o.value}>{o.label}</option>)}</select>;
 }
 export function Textarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return <textarea {...props} className={cx(textareaCls, props.className)} />;

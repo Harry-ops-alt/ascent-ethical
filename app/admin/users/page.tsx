@@ -1,4 +1,10 @@
+import { notFound } from "next/navigation";
 import { Avatar, Button, Chip, PageHead } from "@/components/ui";
+import { hasSupabase } from "@/lib/supabase/env";
+import { getSession } from "@/lib/session";
+import { supabaseServer } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { LiveUsers, type StaffRow } from "./live-users";
 import { people } from "@/lib/data";
 import { Toggle } from "@/components/choice";
 import { RoleMatrixMobile } from "@/components/role-matrix-mobile";
@@ -8,7 +14,7 @@ const roleNames = { super_admin: "Super Admin", case_officer: "Case Officer", co
 
 const staff = [["harun", "Super Admin", "Everything, including pricing, refunds and settings", "2FA on"], ["sarah", "Case Officer", "Assigned applications · 11 active", "2FA on"], ["tom", "Case Officer", "Assigned applications · 13 active", "2FA on"], ["james", "Compliance Manager", "Reviews, sign-off, checklists and templates", "2FA on"], ["priya", "Finance", "Invoices, payments, commission and payouts", "2FA pending"]] as const;
 
-export default function Users() {
+function PrototypeUsers() {
   return (
     <>
       <PageHead title="Users and roles" sub="Who can do what. Every sign-in and change is recorded." actions={<Button variant="primary">Invite a team member</Button>} />
@@ -45,4 +51,32 @@ export default function Users() {
       <p className="text-sm text-muted">Only a Super Admin can change roles and permissions. Staff must use two-factor sign-in.</p>
     </>
   );
+}
+
+export const dynamic = "force-dynamic";
+
+export default async function Users() {
+  if (!hasSupabase) return <PrototypeUsers />;
+  const session = await getSession();
+  // The menu hides this page from other roles; this stops anyone opening it by link.
+  if (session?.staffRole !== "super_admin") notFound();
+  const db = await supabaseServer();
+  const [{ data: staff }, { data: perms }] = await Promise.all([
+    db.from("staff_members").select("user_id, role, job_title, active, profiles(full_name, email, colour)").order("created_at"),
+    db.from("role_permissions").select("role, area, allowed"),
+  ]);
+  const admin = supabaseAdmin();
+  const rows: StaffRow[] = await Promise.all((staff ?? []).map(async (s) => {
+    const p = s.profiles as { full_name: string | null; email: string; colour: string | null } | null;
+    const [{ data: u }, { data: f }] = await Promise.all([admin.auth.admin.getUserById(s.user_id), admin.auth.admin.mfa.listFactors({ userId: s.user_id })]);
+    return {
+      userId: s.user_id, role: s.role, jobTitle: s.job_title, active: s.active,
+      name: p?.full_name || p?.email || "Unknown", email: p?.email ?? "", colour: p?.colour || "#1E1850",
+      joined: Boolean(u.user?.last_sign_in_at),
+      twoStep: (f?.factors ?? []).some((x) => x.factor_type === "totp" && x.status === "verified"),
+      isMe: s.user_id === session.userId,
+    };
+  }));
+  const matrix = (perms ?? []).filter((p) => p.allowed).map((p) => `${p.role}:${p.area}`);
+  return <LiveUsers staff={rows} matrix={matrix} />;
 }
