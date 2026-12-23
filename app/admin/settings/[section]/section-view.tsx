@@ -8,10 +8,10 @@ import { asStaff } from "@/lib/permissions";
 import { usePins } from "@/lib/pins";
 import { settingByKey } from "@/lib/settings-registry";
 import { ServicesTab, RulesTab, DocTemplatesTab, EmailTemplatesTab, TeamTab, PackagesTab, OffersTab, ChecklistsTab } from "@/components/settings-tabs";
-import { LiveSettingForm, LiveProfile, LiveAudit } from "./live-forms";
+import { LiveSettingForm, LiveProfile, LiveAudit, LiveServices, LiveRules } from "./live-forms";
 import { saveSetting } from "./actions";
 import { toast } from "@/components/toaster";
-import type { AuditRow, LogEntry } from "@/lib/server/settings-data";
+import type { AuditRow, LogEntry, RuleRow, ServiceRow } from "@/lib/server/settings-data";
 import { settingForms } from "@/lib/settings-schema";
 import { GoLiveSection, SignInSection, MyNotificationsSection, ProfileSection, CompanySection, ApprovalsSection, QuotesSection, CommissionSection, RetentionSection, IntegrationsSection, AuditSection } from "@/components/settings-sections";
 
@@ -28,7 +28,9 @@ const noSave = ["golive", "audit", "integrations"];
 export type LiveData =
   | { kind: "form"; value: Record<string, unknown>; log: LogEntry[]; canEdit: boolean }
   | { kind: "profile"; value: { full_name: string; phone: string; job_title: string; email: string; isStaff: boolean } }
-  | { kind: "audit"; rows: AuditRow[]; filter: string };
+  | { kind: "audit"; rows: AuditRow[]; filter: string }
+  | { kind: "services"; rows: ServiceRow[]; canEdit: boolean }
+  | { kind: "rules"; rows: RuleRow[]; canEdit: boolean };
 
 const when = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }).format(new Date(iso));
 
@@ -61,18 +63,22 @@ export function SectionView({ section, live }: { section: string; live?: LiveDat
   const saveButton = formLive
     ? (formLive.canEdit && <Button variant="primary" type="submit" form="settings-form" disabled={saving}>{saving ? "Saving…" : "Save changes"}</Button>)
     : live?.kind === "profile" ? <Button variant="primary" type="submit" form="profile-form">Save changes</Button>
+    : live?.kind === "services" || live?.kind === "rules" ? null
     : !noSave.includes(item.key) && <Button variant="primary" onClick={() => {}} note="Prototype: this page saves in a later sprint.">Save changes</Button>;
   return (
     <>
       <Crumbs items={[{ label: "Settings", href: "/admin/settings" }, { label: item.title }]} />
       <PageHead title={item.title} sub={item.desc} actions={<>
         <Button onClick={() => toggle(item.key)}><Pin className={cx("size-4", pinned && "fill-current")} />{pinned ? "Pinned" : "Pin to shortcuts"}</Button>
-        {!noSave.includes(item.key) && live?.kind !== "profile" && <Button onClick={() => setLog(true)}>Change log</Button>}
+        {!noSave.includes(item.key) && !(live && live.kind !== "form") && <Button onClick={() => setLog(true)}>Change log</Button>}
+        {(live?.kind === "services" || live?.kind === "rules") && <Button href="/admin/settings/audit?filter=settings">Change log</Button>}
         {saveButton}
       </>} />
       {formLive ? <form id="settings-form" onSubmit={submit}><LiveSettingForm form={settingForms[section]} value={formLive.value} readOnly={!formLive.canEdit} /></form>
         : live?.kind === "profile" ? <LiveProfile value={live.value} />
         : live?.kind === "audit" ? <LiveAudit rows={live.rows} filter={live.filter} />
+        : live?.kind === "services" ? <LiveServices rows={live.rows} canEdit={live.canEdit} />
+        : live?.kind === "rules" ? <LiveRules rows={live.rows} canEdit={live.canEdit} />
         : <View />}
       <Modal open={log} onClose={() => setLog(false)} title={`Change log · ${item.title}`} sub="Every change is recorded with who made it.">
         {formLive ? (formLive.log.length ? formLive.log.map((l, i) => (

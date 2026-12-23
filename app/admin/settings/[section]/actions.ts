@@ -42,3 +42,59 @@ export async function saveProfile(input: { full_name: string; phone: string; job
   revalidatePath("/admin", "layout");
   return { ok: true, message: "Saved. Your name updates everywhere straight away." };
 }
+
+const pence = (pounds: string) => {
+  const t = pounds.trim().replace(/[£,\s]/g, "");
+  if (!t) return null;
+  const n = Number(t);
+  if (Number.isNaN(n) || n < 0 || n > 100000) throw new Error("Enter a price in pounds, for example 221 or 221.50.");
+  return Math.round(n * 100);
+};
+
+/** Add or change a service in the catalogue. Super Admin and Finance only. */
+export async function saveService(id: string | null, input: { name?: string; kind?: string; price: string; price_note: string; status: string }): Promise<Result> {
+  const s = await getSession();
+  if (!s?.twoStep || !(s.staffRole === "super_admin" || s.staffRole === "finance")) return { ok: false, message: "Your role can't change the catalogue." };
+  if (!["live", "coming_soon", "not_offered"].includes(input.status)) return { ok: false, message: "Choose a status." };
+  let price: number | null;
+  try { price = pence(input.price); } catch (e) { return { ok: false, message: (e as Error).message }; }
+  const db = await supabaseServer();
+  const row = { default_price_pence: price, price_note: input.price_note.trim().slice(0, 200) || null, status: input.status };
+  if (id) {
+    const { error } = await db.from("catalogue_items").update(row).eq("id", id);
+    if (error) return { ok: false, message: error.message };
+  } else {
+    const name = (input.name ?? "").trim().slice(0, 120);
+    if (!name) return { ok: false, message: "Give the service a name." };
+    if (!["registration", "setup", "ongoing"].includes(input.kind ?? "")) return { ok: false, message: "Choose what kind of service it is." };
+    const { error } = await db.from("catalogue_items").insert({ ...row, name, kind: input.kind!, commissionable: input.kind === "registration" });
+    if (error) return { ok: false, message: error.message.includes("duplicate") ? "There's already a service with that name." : error.message };
+  }
+  revalidatePath("/admin/settings/services");
+  return { ok: true, message: id ? "Saved." : "Service added." };
+}
+
+/** Compliance confirms (or un-confirms) a regulator rule against official guidance, or rewords it. */
+export async function updateRule(id: string, change: { checked?: boolean; text?: string }): Promise<Result> {
+  const s = await getSession();
+  if (!s?.twoStep || !(s.staffRole === "super_admin" || s.staffRole === "compliance")) return { ok: false, message: "Only Compliance can change regulator rules." };
+  const db = await supabaseServer();
+  const patch: { value?: never; needs_check?: boolean; last_checked_at?: string | null; checked_by?: string | null } = {};
+  if (change.text !== undefined) {
+    const { data: r } = await db.from("rules").select("value").eq("id", id).maybeSingle();
+    const t = change.text.trim().slice(0, 1000);
+    if (!t) return { ok: false, message: "The rule can't be empty." };
+    patch.value = { ...((r?.value as Record<string, unknown>) ?? {}), text: t } as never;
+    // Reworded rules go back to "to check" until someone confirms them against the guidance.
+    patch.needs_check = true; patch.last_checked_at = null; patch.checked_by = null;
+  }
+  if (change.checked !== undefined) {
+    patch.needs_check = !change.checked;
+    patch.last_checked_at = change.checked ? new Date().toISOString() : null;
+    patch.checked_by = change.checked ? s.userId : null;
+  }
+  const { error } = await db.from("rules").update(patch).eq("id", id);
+  if (error) return { ok: false, message: error.message };
+  revalidatePath("/admin/settings/rules");
+  return { ok: true, message: change.text !== undefined ? "Saved. It's marked to check again." : change.checked ? "Marked as checked against official guidance." : "Marked to check again." };
+}
