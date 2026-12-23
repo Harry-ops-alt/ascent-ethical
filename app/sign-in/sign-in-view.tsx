@@ -7,6 +7,9 @@ import { Alert, Field, Input } from "@/components/ui";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { safeNext } from "@/lib/safe-next";
 
+/** Microsoft and Google buttons show live only once switched on: NEXT_PUBLIC_SSO_PROVIDERS="google,azure". */
+const ssoOn = (process.env.NEXT_PUBLIC_SSO_PROVIDERS ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+
 /** In prototype mode the buttons just walk through the screens. Live, they really sign people in. */
 export function SignInView({ live }: { live: boolean }) {
   const [sent, setSent] = useState("");
@@ -94,9 +97,9 @@ export function SignInView({ live }: { live: boolean }) {
                 <Field label="Email address" error={error || undefined}><Input name="email" type="email" autoComplete="email" placeholder="you@yourcharity.org" className="h-12 text-base" aria-invalid={!!error} /></Field>
                 <button disabled={busy} className="h-12 rounded-[10px] bg-navy text-white font-semibold disabled:opacity-60">{busy ? "Sending…" : "Email me a sign-in code"}</button>
                 <p className="flex gap-2 text-sm text-muted"><Lock className="size-4 flex-none text-faint mt-0.5" />No password needed. We&apos;ll email you a 6-digit code that works for 15 minutes.</p>
-                <div className="flex items-center gap-3 text-[13px] text-faint"><span className="flex-1 h-px bg-line" />or<span className="flex-1 h-px bg-line" /></div>
-                <button type="button" onClick={() => sso("google")} className="h-12 rounded-[10px] border border-line shadow-card font-semibold flex items-center justify-center">Continue with Google</button>
-                <button type="button" onClick={() => sso("azure")} className="h-12 rounded-[10px] border border-line shadow-card font-semibold flex items-center justify-center">Continue with Microsoft</button>
+                {(!live || ssoOn.length > 0) && <div className="flex items-center gap-3 text-[13px] text-faint"><span className="flex-1 h-px bg-line" />or<span className="flex-1 h-px bg-line" /></div>}
+                {(!live || ssoOn.includes("google")) && <button type="button" onClick={() => sso("google")} className="h-12 rounded-[10px] border border-line shadow-card font-semibold flex items-center justify-center">Continue with Google</button>}
+                {(!live || ssoOn.includes("azure")) && <button type="button" onClick={() => sso("azure")} className="h-12 rounded-[10px] border border-line shadow-card font-semibold flex items-center justify-center">Continue with Microsoft</button>}
                 <p className="text-sm text-muted">New here? <Link href="/book" className="font-semibold text-navy">Book a free consultation</Link></p>
               </form>
             )}
