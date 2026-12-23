@@ -9,11 +9,12 @@ import { Avatar, cx } from "./ui";
 const home = { admin: "/admin", portal: "/portal", partner: "/partner" } as const;
 
 export function RoleSwitcher() {
-  const { role, setRole, def, person, stage, setStage } = useRole();
+  const { role, setRole, def, person, stage, setStage, live } = useRole();
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const path = usePathname();
-  if (!["/admin", "/portal", "/partner"].some((a) => path.startsWith(a))) return null;
+  // Hidden once people sign in for real (staging and later): roles then come from the database.
+  if (live || !["/admin", "/portal", "/partner"].some((a) => path.startsWith(a))) return null;
   return (
     <div className="fixed right-3 bottom-[84px] lg:bottom-4 lg:right-4 z-[70] print:hidden flex flex-col items-end">
       {open && (

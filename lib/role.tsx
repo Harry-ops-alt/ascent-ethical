@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { roles, people, type RoleKey } from "./data";
+import { useSession } from "@/components/session-provider";
 
 /** Prototype only: which moment of the client journey the portal shows. */
 export type ClientStage = "new" | "query" | "submitted";
@@ -39,9 +41,21 @@ export function RoleProvider({ children }: { children: ReactNode }) {
 }
 
 export function useRole() {
-  const { role, setRole, stage, setStage } = useContext(RoleCtx);
-  const def = roles.find((r) => r.key === role)!;
-  return { role, setRole, stage, setStage, def, person: people[def.personId] };
+  const ctx = useContext(RoleCtx);
+  const session = useSession();
+  const path = usePathname() ?? "";
+  if (session) {
+    // Signed in for real: the role comes from the database, never from the switcher.
+    const membership = session.memberships.at(0);
+    const role: RoleKey = path.startsWith("/portal") && membership ? membership.role
+      : path.startsWith("/partner") && session.partnerIds.length ? "partner"
+      : session.staffRole ?? membership?.role ?? "partner";
+    const def = roles.find((r) => r.key === role)!;
+    const person = { ...people[def.personId], name: session.name, color: session.colour, email: session.email };
+    return { role, setRole: () => {}, stage: ctx.stage, setStage: ctx.setStage, def, person, live: true as const };
+  }
+  const def = roles.find((r) => r.key === ctx.role)!;
+  return { role: ctx.role, setRole: ctx.setRole, stage: ctx.stage, setStage: ctx.setStage, def, person: people[def.personId], live: false as const };
 }
 
 /** What each client role may do (CLAUDE.md section 3). */
