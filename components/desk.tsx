@@ -1,4 +1,5 @@
 "use client";
+import { useSession } from "./session-provider";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Sparkles, Check } from "lucide-react";
@@ -8,12 +9,24 @@ export function AssistTag({ children = "Prepared by Assist" }: { children?: Reac
   return <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple"><Sparkles className="size-3.5" />{children}</span>;
 }
 
+/** Today in UK time, and "Good morning / afternoon / evening" to match. */
+function ukNow() {
+  const now = new Date();
+  const date = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" }).format(now).replace(",", "");
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/London" }).format(now));
+  return { date, part: hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening" };
+}
+
 export function Greeting({ name, sub, search = true }: { name: string; sub: string; search?: boolean }) {
+  const session = useSession();
+  // Signed in for real: the person's own first name and today's date. The prototype keeps its sample day.
+  const live = session ? ukNow() : null;
+  const shown = session ? session.name.split(/[\s.@]/)[0].replace(/^./, (c) => c.toUpperCase()) : name;
   return (
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <p className="text-[13px] text-faint">Saturday 12 December</p>
-        <h1 className="text-[26px] leading-[34px] sm:text-[30px] sm:leading-[38px] font-semibold tracking-[-0.02em]">Good evening, {name}</h1>
+        <p className="text-[13px] text-faint" suppressHydrationWarning>{live ? live.date : "Saturday 12 December"}</p>
+        <h1 className="text-[26px] leading-[34px] sm:text-[30px] sm:leading-[38px] font-semibold tracking-[-0.02em]" suppressHydrationWarning>Good {live ? live.part : "evening"}, {shown}</h1>
         <p className="mt-0.5 text-[15px] text-muted">{sub}</p>
       </div>
       {search && (
