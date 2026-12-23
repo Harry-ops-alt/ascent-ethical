@@ -15,6 +15,8 @@ export function SignInView({ live }: { live: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [next, setNext] = useState("/portal");
+  const [code, setCode] = useState("");
+  const [codeError, setCodeError] = useState("");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const hash = window.location.hash;
@@ -35,6 +37,14 @@ export function SignInView({ live }: { live: boolean }) {
     // Same message whether or not the address has an account, so nobody can test which emails are clients.
     if (e && e.status === 429) { setError("Too many sign-in emails in a short time. Wait a minute and try again."); return; }
     setSent(email);
+  };
+  const verifyCode = async () => {
+    setCodeError("");
+    if (!/^\d{6}$/.test(code)) { setCodeError("Enter the 6-digit code from the email"); return; }
+    setBusy(true);
+    const { error: e } = await supabaseBrowser().auth.verifyOtp({ email: sent, token: code, type: "email" });
+    if (e) { setBusy(false); setCodeError(e.message.toLowerCase().includes("expired") ? "That code has expired. Ask for a new one." : "That code didn't work. Check it, or ask for a new one."); return; }
+    window.location.assign(`/auth/continue?next=${encodeURIComponent(next)}`);
   };
   const sso = async (provider: "google" | "azure") => {
     if (!live) { window.location.href = "/portal"; return; }
@@ -59,9 +69,20 @@ export function SignInView({ live }: { live: boolean }) {
               <>
                 <span className="size-12 rounded-full bg-tint flex items-center justify-center"><Mail className="size-6 text-navy" /></span>
                 <h1 className="text-3xl font-semibold tracking-[-0.02em]">Check your email</h1>
-                <p className="text-muted">If <strong className="text-ink">{sent}</strong> has an account with us, we&apos;ve sent a sign-in link. It works for 15 minutes. Open it in this browser.</p>
-                {live ? <button onClick={() => setSent("")} className="self-start text-sm font-semibold text-navy">Use a different email</button>
-                  : <Link href="/portal" className="text-sm font-semibold text-navy">Prototype: continue to the portal →</Link>}
+                <p className="text-muted">If <strong className="text-ink">{sent}</strong> has an account with us, we&apos;ve emailed a 6-digit code. It works for 15 minutes.</p>
+                {live ? (
+                  <>
+                    <form noValidate onSubmit={(e) => { e.preventDefault(); verifyCode(); }} className="flex flex-col gap-4">
+                      <Field label="Sign-in code" error={codeError || undefined}><Input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="123456" className="h-12 text-lg tracking-[0.3em] tabular" aria-invalid={!!codeError} autoFocus /></Field>
+                      <button disabled={busy} className="h-12 rounded-[10px] bg-navy text-white font-semibold disabled:opacity-60">{busy ? "Checking…" : "Sign in"}</button>
+                    </form>
+                    <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                      <button onClick={() => { setCode(""); sendLink(sent); }} className="font-semibold text-navy">Send a new code</button>
+                      <button onClick={() => { setSent(""); setCode(""); }} className="font-semibold text-navy">Use a different email</button>
+                    </div>
+                    <p className="text-[13px] text-muted">The email also has a sign-in link, if that&apos;s easier.</p>
+                  </>
+                ) : <Link href="/portal" className="text-sm font-semibold text-navy">Prototype: continue to the portal →</Link>}
               </>
             ) : (
               <form noValidate onSubmit={(e) => { e.preventDefault(); sendLink(((e.currentTarget.elements.namedItem("email") as HTMLInputElement).value || "").trim()); }} className="flex flex-col gap-5">
@@ -70,8 +91,8 @@ export function SignInView({ live }: { live: boolean }) {
                 {notice === "failed" && <Alert tone="bad" title="That didn't work">Something went wrong signing you in. Please ask for a new link.</Alert>}
                 {notice === "no_account" && <Alert tone="warn" title="You're signed in, but there's nothing here yet">We couldn&apos;t find an application for your account. Your case manager can invite you.</Alert>}
                 <Field label="Email address" error={error || undefined}><Input name="email" type="email" autoComplete="email" placeholder="you@yourcharity.org" className="h-12 text-base" aria-invalid={!!error} /></Field>
-                <button disabled={busy} className="h-12 rounded-[10px] bg-navy text-white font-semibold disabled:opacity-60">{busy ? "Sending…" : "Email me a sign-in link"}</button>
-                <p className="flex gap-2 text-sm text-muted"><Lock className="size-4 flex-none text-faint mt-0.5" />No password needed. We&apos;ll send a secure link that works for 15 minutes.</p>
+                <button disabled={busy} className="h-12 rounded-[10px] bg-navy text-white font-semibold disabled:opacity-60">{busy ? "Sending…" : "Email me a sign-in code"}</button>
+                <p className="flex gap-2 text-sm text-muted"><Lock className="size-4 flex-none text-faint mt-0.5" />No password needed. We&apos;ll email you a 6-digit code that works for 15 minutes.</p>
                 <div className="flex items-center gap-3 text-[13px] text-faint"><span className="flex-1 h-px bg-line" />or<span className="flex-1 h-px bg-line" /></div>
                 <button type="button" onClick={() => sso("google")} className="h-12 rounded-[10px] border border-line shadow-card font-semibold flex items-center justify-center">Continue with Google</button>
                 <button type="button" onClick={() => sso("azure")} className="h-12 rounded-[10px] border border-line shadow-card font-semibold flex items-center justify-center">Continue with Microsoft</button>
