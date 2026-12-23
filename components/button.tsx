@@ -16,9 +16,11 @@ export type BtnProps = {
   disabled?: boolean;
   /** Message shown when a button has no real action yet (prototype only). */
   note?: string;
+  /** Submits a form elsewhere on the page, by its id. */
+  form?: string;
 };
 
-export function Button({ children, href, variant = "secondary", size = "md", full, className, onClick, type = "button", disabled, note }: BtnProps) {
+export function Button({ children, href, variant = "secondary", size = "md", full, className, onClick, type = "button", disabled, note, form }: BtnProps) {
   const cls = clsx(
     "inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors select-none",
     size === "sm" && "h-8 px-3 text-[13px] rounded-lg",
@@ -40,5 +42,5 @@ export function Button({ children, href, variant = "secondary", size = "md", ful
     const label = (e.currentTarget.textContent || "This").replace(/[→←]/g, "").trim();
     toast(note || `Prototype: “${label}” will work here in the real app.`, "info");
   };
-  return <button type={type} onClick={handle} className={cls} disabled={disabled}>{children}</button>;
+  return <button type={type} form={form} onClick={handle} className={cls} disabled={disabled}>{children}</button>;
 }
