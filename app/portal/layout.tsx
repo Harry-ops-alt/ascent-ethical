@@ -1,5 +1,16 @@
+import { redirect } from "next/navigation";
 import { ClientShell } from "@/components/shells";
+import { SessionProvider } from "@/components/session-provider";
+import { getSession } from "@/lib/session";
+import { hasSupabase } from "@/lib/supabase/env";
+
 export const metadata = { title: "Client portal" };
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <ClientShell>{children}</ClientShell>;
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const session = await getSession();
+  if (hasSupabase) {
+    if (!session) redirect("/sign-in?next=/portal");
+    if (!session.memberships.length) redirect(session.staffRole ? "/admin" : session.partnerIds.length ? "/partner" : "/sign-in?no_account=1");
+  }
+  return <SessionProvider session={session}><ClientShell>{children}</ClientShell></SessionProvider>;
 }

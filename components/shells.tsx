@@ -10,10 +10,13 @@ import {
 import { Avatar, LogoMark, Wordmark, cx } from "./ui";
 import { useRole } from "@/lib/role";
 import { CommandBar } from "./assist-ui";
-import { areaForPath, asStaff, canOpen, areaLabels } from "@/lib/permissions";
+import { areaForPath, asStaff, areaLabels } from "@/lib/permissions";
+import { useCanOpen } from "@/lib/use-access";
 import { usePins } from "@/lib/pins";
 import { settingByKey, settingHref } from "@/lib/settings-registry";
 import { SettingIcon } from "./setting-icon";
+import { SignOut } from "./sign-out";
+import { useSession } from "./session-provider";
 import { Lock } from "lucide-react";
 
 type NavItem = { label: string; href: string; icon: typeof Home; badge?: string; exact?: boolean };
@@ -50,8 +53,9 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
   const { role } = useRole();
   const staff = asStaff(role);
+  const can = useCanOpen();
   const groups = adminGroups
-    .map((g) => ({ ...g, items: g.items.filter((it) => canOpen(staff, areaForPath(it.href))) }))
+    .map((g) => ({ ...g, items: g.items.filter((it) => can(areaForPath(it.href))) }))
     .filter((g) => g.items.length > 0);
   const { pins } = usePins();
   const shortcuts = pins.map(settingByKey).filter((x) => x && x.roles.includes(staff)).map((x) => x!);
@@ -108,15 +112,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const { person, def, role } = useRole();
   const path = usePathname();
   const area = areaForPath(path);
-  const allowed = canOpen(asStaff(role), area);
+  const can = useCanOpen();
+  const allowed = can(area);
   const [open, setOpen] = useState(false);
-  const staff = def.area === "admin" ? person : { name: "Harun", color: "#1E1850", title: "Super Admin" };
+  const live = useSession();
+  const staff = live ? { name: person.name, color: person.color, title: def.label } : def.area === "admin" ? person : { name: "Harun", color: "#1E1850", title: "Super Admin" };
   return (
     <div className="min-h-screen flex bg-page">
       <aside className="hidden lg:flex w-[236px] flex-none flex-col gap-1.5 bg-white border-r border-line px-3 py-4 sticky top-0 h-screen overflow-y-auto">
         <Link href="/admin" className="flex items-center gap-2.5 px-2 pb-2"><LogoMark size={28} /><Wordmark sub="Admin workspace" /></Link>
         <AdminNav />
-        <div className="mt-auto flex items-center gap-2.5 px-2 pt-3 border-t border-line">
+        <SignOut className="mt-auto" />
+        <div className="flex items-center gap-2.5 px-2 pt-3 border-t border-line">
           <Avatar name={staff.name} color={staff.color} size={32} />
           <span className="text-[13px] leading-[17px]"><span className="block font-semibold">{staff.name}</span><span className="text-faint">{staff.title}</span></span>
         </div>
@@ -189,6 +196,7 @@ export function ClientShell({ children, title }: { children: ReactNode; title?: 
           <Avatar name={client.name} color={client.color} size={32} />
           <span className="leading-[18px]"><span className="block font-semibold">{client.name}</span><Link href="/portal/account" className="text-[13px] text-navy">Your account</Link></span>
         </div>
+        <SignOut />
       </aside>
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="lg:hidden sticky top-0 z-30 flex items-center gap-2.5 bg-white border-b border-line px-4 h-14">

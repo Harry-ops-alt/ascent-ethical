@@ -8,6 +8,7 @@ import "./globals.css";
 import { RoleProvider } from "@/lib/role";
 import { RoleSwitcher } from "@/components/role-switcher";
 import { Toaster } from "@/components/toaster";
+import { hasSupabase } from "@/lib/supabase/env";
 import { StackTables } from "@/components/stack-tables";
 
 
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full">
         <RoleProvider>
           {children}
-          <RoleSwitcher />
+          {!hasSupabase && <RoleSwitcher />}
           <Toaster />
           <StackTables />
         </RoleProvider>

@@ -198,11 +198,12 @@ export function StatStrip({ items }: { items: { label: string; value: ReactNode;
 }
 
 /* ---------- Form fields ---------- */
-export function Field({ label, help, children }: { label: ReactNode; help?: ReactNode; children: ReactNode }) {
+export function Field({ label, help, error, children }: { label: ReactNode; help?: ReactNode; error?: ReactNode; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-sm font-semibold text-ink">{label}</span>
       {children}
+      {error && <span role="alert" className="text-[13px] font-semibold text-bad">{error}</span>}
       {help && <span className="text-xs text-faint">{help}</span>}
     </label>
   );
