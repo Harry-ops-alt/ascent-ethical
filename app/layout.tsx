@@ -15,6 +15,8 @@ import { StackTables } from "@/components/stack-tables";
 export const metadata: Metadata = {
   title: { default: "Ascent Ethical · Charity registration across the UK", template: "%s · Ascent Ethical" },
   description: "Your own case manager, one fixed price, and every regulator question handled. We don't stop until your charity is registered.",
+  // Staging and preview sites never appear in search results.
+  robots: process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = { themeColor: "#1E1850" };
