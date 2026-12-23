@@ -16,6 +16,12 @@ async function requireSuperAdmin() {
   return s;
 }
 const isRole = (r: string): r is StaffRole => (staffRoles as string[]).includes(r);
+/** Plain-English version of email failures from the auth service. */
+function emailError(m: string) {
+  if (/sending invite email|send email|smtp/i.test(m)) return "We couldn't send the invitation email. Check the email settings (SMTP) in Supabase, then try again.";
+  if (/rate limit/i.test(m)) return "Too many emails in a short time. Wait a few minutes and try again.";
+  return m;
+}
 const fail = (e: unknown): Result => ({ ok: false, message: e instanceof Error ? e.message : "Something went wrong." });
 
 async function activeSuperAdmins() {
@@ -37,12 +43,18 @@ export async function inviteStaff(form: { name: string; email: string; role: str
     const h = await headers();
     const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
     let userId: string | undefined;
+    let sent = false;
     const { data: existing } = await admin.from("profiles").select("id").eq("email", email).maybeSingle();
-    if (existing) userId = existing.id;
-    else {
+    const { data: existingUser } = existing ? await admin.auth.admin.getUserById(existing.id) : { data: { user: null } };
+    if (existing && existingUser.user?.last_sign_in_at) {
+      // Already signs in (for example a client or a former colleague): just give them the role.
+      userId = existing.id;
+    } else {
+      // New, or invited before but never signed in: send (or resend) the invitation.
       const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { data: { full_name: name }, redirectTo: `${origin}/admin` });
-      if (error) return { ok: false, message: error.message };
+      if (error) return { ok: false, message: emailError(error.message) };
       userId = data.user.id;
+      sent = true;
     }
     // Written as the Super Admin (not the system key), so row-level security and the audit log both see who did it.
     const db = await supabaseServer();
@@ -50,7 +62,7 @@ export async function inviteStaff(form: { name: string; email: string; role: str
     if (error) return { ok: false, message: error.message };
     await audit(me.userId, "staff_invited", "staff_members", { email, role: form.role });
     revalidatePath("/admin/users");
-    return { ok: true, message: existing ? `${name} now has the ${form.role.replace("_", " ")} role.` : `Invitation sent to ${email}.` };
+    return { ok: true, message: sent ? `Invitation sent to ${email}.` : `${name} already has an account, so they now have the ${form.role.replace("_", " ")} role.` };
   } catch (e) { return fail(e); }
 }
 
