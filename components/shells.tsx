@@ -160,7 +160,7 @@ const clientAll: (NavItem & { roles?: string[]; tab?: boolean; extra?: boolean }
   { label: "Payments", href: "/portal/payments", icon: CreditCard, extra: true, roles: ["owner"] },
 ];
 
-export function ClientShell({ children, title }: { children: ReactNode; title?: string }) {
+export function ClientShell({ children, title, live }: { children: ReactNode; title?: string; live?: { orgName: string; manager: string | null } }) {
   const path = usePathname();
   const { role: rawRole, person } = useRole();
   const role = ["owner", "contributor", "trustee", "viewer"].includes(rawRole) ? rawRole : "owner";
@@ -173,7 +173,7 @@ export function ClientShell({ children, title }: { children: ReactNode; title?: 
   return (
     <div className="min-h-screen flex bg-page">
       <aside className="hidden lg:flex w-[248px] flex-none flex-col gap-6 bg-white border-r border-line px-3.5 py-5 sticky top-0 h-screen overflow-y-auto">
-        <Link href="/portal" className="flex items-center gap-2.5 px-1.5"><LogoMark /><Wordmark sub="Northside Community Food Bank" /></Link>
+        <Link href="/portal" className="flex items-center gap-2.5 px-1.5"><LogoMark /><Wordmark sub={live?.orgName ?? "Northside Community Food Bank"} /></Link>
         <nav aria-label="Portal" className="flex flex-col gap-0.5">
           {items.map((it) => {
             const on = isActive(path, it);
@@ -182,15 +182,16 @@ export function ClientShell({ children, title }: { children: ReactNode; title?: 
               <Link key={it.href} href={it.href} aria-current={on ? "page" : undefined}
                 className={cx("flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm", on ? "bg-tint text-navy font-semibold" : "text-body font-medium hover:bg-soft")}>
                 <Icon className="size-5" strokeWidth={1.8} />{it.label}
-                {it.badge && !on && <span className="ml-auto rounded-full bg-coral text-white px-1.5 text-[11px] font-semibold leading-[18px]">{it.badge}</span>}
+                {it.badge && !on && !live && <span className="ml-auto rounded-full bg-coral text-white px-1.5 text-[11px] font-semibold leading-[18px]">{it.badge}</span>}
               </Link>
             );
           })}
         </nav>
         <div className="mt-auto rounded-card bg-page border border-line p-3.5 flex flex-col gap-2">
-          <div className="flex items-center gap-2.5"><Avatar name="Sarah Ahmed" color="#6D5BD0" size={32} />
-            <span className="text-[13px] leading-[17px]"><strong className="block">Sarah Ahmed</strong><span className="text-faint">Your case manager</span></span></div>
-          <Link href="/portal/messages" className="text-[13px] font-semibold text-navy">Message Sarah →</Link>
+          {live && !live.manager ? <span className="text-[13px] text-muted">Your case manager will be named here.</span> : <>
+          <div className="flex items-center gap-2.5"><Avatar name={live?.manager ?? "Sarah Ahmed"} color="#6D5BD0" size={32} />
+            <span className="text-[13px] leading-[17px]"><strong className="block">{live?.manager ?? "Sarah Ahmed"}</strong><span className="text-faint">Your case manager</span></span></div>
+          <Link href="/portal/messages" className="text-[13px] font-semibold text-navy">Message {(live?.manager ?? "Sarah").split(" ")[0]} →</Link></>}
         </div>
         <div className="flex items-center gap-2.5 px-1.5 pt-3 border-t border-line text-sm">
           <Avatar name={client.name} color={client.color} size={32} />
@@ -200,17 +201,18 @@ export function ClientShell({ children, title }: { children: ReactNode; title?: 
       </aside>
       <div className="flex-1 min-w-0 flex flex-col">
         <header className="lg:hidden sticky top-0 z-30 flex items-center gap-2.5 bg-white border-b border-line px-4 h-14">
-          <LogoMark size={28} /><span className="font-semibold text-[17px] flex-1 truncate">{title ?? items.find((i) => isActive(path, i))?.label ?? "Northside"}</span>
+          <LogoMark size={28} /><span className="font-semibold text-[17px] flex-1 truncate">{title ?? items.find((i) => isActive(path, i))?.label ?? live?.orgName ?? "Northside"}</span>
           <button aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="size-10 rounded-[10px] border border-line flex items-center justify-center"><Menu className="size-5" /></button>
         </header>
         {open && (
           <div className="lg:hidden fixed inset-0 z-50 bg-ink/40" onClick={() => setOpen(false)}>
             <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white p-4 pb-8" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-2"><span className="font-semibold">Menu</span><button aria-label="Close menu" onClick={() => setOpen(false)} className="p-2"><X className="size-5" /></button></div>
-              {[...extras, { label: "Your account", href: "/portal/account", icon: UserRound }, { label: "Ask Assist", href: "/portal/assist", icon: Sparkles }, { label: "Help", href: "/portal/messages", icon: HelpCircle }, { label: "Sign out", href: "/sign-in", icon: LogOut }].map((it) => {
+              {[...extras, { label: "Your account", href: "/portal/account", icon: UserRound }, { label: "Ask Assist", href: "/portal/assist", icon: Sparkles }, { label: "Help", href: "/portal/messages", icon: HelpCircle }, ...(live ? [] : [{ label: "Sign out", href: "/sign-in", icon: LogOut }])].map((it) => {
                 const Icon = it.icon;
                 return <Link key={it.label} href={it.href} onClick={() => setOpen(false)} className="flex items-center gap-3.5 px-1 py-3.5 border-b border-line font-medium"><Icon className="size-[22px]" strokeWidth={1.8} />{it.label}</Link>;
               })}
+              {live && <SignOut className="pt-2" />}
             </div>
           </div>
         )}
