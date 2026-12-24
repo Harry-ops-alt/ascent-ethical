@@ -31,7 +31,10 @@ export function LiveBook({ referrer, refCode, calLink }: { referrer: string | nu
           </aside>
           {!useForm && calLink ? (
             <section className="bg-white border border-line rounded-card shadow-card p-3 sm:p-4 flex flex-col gap-3">
-              <div className="px-2 pt-2"><h2 className="text-lg font-semibold">Pick a time</h2><p className="text-sm text-muted">Times are shown in your time zone. You&apos;ll get a confirmation email straight away.</p></div>
+              <div className="px-2 pt-2 flex flex-wrap items-start justify-between gap-3">
+                <div><h2 className="text-lg font-semibold">Pick a time</h2><p className="text-sm text-muted">Times are shown in your time zone. You&apos;ll get a confirmation email straight away.</p></div>
+                <button type="button" onClick={() => setUseForm(true)} className="h-10 px-4 rounded-[10px] border border-line shadow-card text-sm font-semibold text-navy">Prefer us to contact you?</button>
+              </div>
               {referrer && <div className="px-2"><Alert tone="ok" title={`Referred by ${referrer}`}>We&apos;ll let them know you booked.</Alert></div>}
               <CalEmbed link={calLink} refCode={refCode} />
               <p className="px-2 pb-2 text-sm text-muted">None of these times work? <button type="button" onClick={() => setUseForm(true)} className="font-semibold text-navy">Ask us to get in touch instead</button></p>
