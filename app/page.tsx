@@ -5,6 +5,10 @@ import { PublicFooter, PublicHeader } from "@/components/public-header";
 import { Tick, TickList } from "@/components/ui";
 import { CallbackForm } from "@/components/callback-form";
 
+/** Placeholder text waiting for the real thing. Highlighted everywhere except the live site, so nobody forgets it. */
+const marked = process.env.VERCEL_ENV !== "production";
+const Ph = ({ children }: { children: React.ReactNode }) => <span className={marked ? "bg-[#FEF3C7] outline-1 outline-dashed outline-[#D97706] rounded-sm px-0.5" : undefined} title={marked ? "Placeholder: replace before launch" : undefined}>{children}</span>;
+
 const Eyebrow = ({ children }: { children: React.ReactNode }) => <p className="text-xs font-semibold uppercase tracking-[.14em] text-coral-ink">{children}</p>;
 const H2 = ({ children }: { children: React.ReactNode }) => <h2 className="text-[28px] leading-[36px] sm:text-[38px] sm:leading-[46px] font-semibold tracking-[-0.02em] text-navy">{children}</h2>;
 const Section = ({ id, children, tint, className = "" }: { id?: string; children: React.ReactNode; tint?: boolean; className?: string }) => (
@@ -80,7 +84,7 @@ export default function Landing() {
         <section className="bg-white border-b border-line">
           <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-7 flex flex-wrap items-center gap-x-10 gap-y-3 text-sm text-muted">
             <span className="text-xs font-semibold uppercase tracking-[.14em] text-faint">Trusted by</span>
-            <span><strong className="text-ink">[X]</strong> years supporting charities</span><span><strong className="text-ink">[X]</strong> organisations helped</span><span>[Accreditation logo]</span><span>[Membership logo]</span>
+            <span><strong className="text-ink"><Ph>[X]</Ph></strong> years supporting charities</span><span><strong className="text-ink"><Ph>[X]</Ph></strong> organisations helped</span><span><Ph>[Accreditation logo]</Ph></span><span><Ph>[Membership logo]</Ph></span>
           </div>
         </section>
 
@@ -108,7 +112,7 @@ export default function Landing() {
               </div>
             ))}
           </div>
-          <p className="text-sm text-muted">Guarantees apply to registration work we&apos;ve quoted for and submitted. Full details in our [terms of service].</p>
+          <p className="text-sm text-muted">Guarantees apply to registration work we&apos;ve quoted for and submitted. Full details in our <Ph>[terms of service]</Ph>.</p>
         </Section>
 
         {/* Working with us */}
@@ -126,7 +130,7 @@ export default function Landing() {
           <div className="flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 pb-2">
             {["[Client testimonial: what it was like to work with you and the result.]", "[Client testimonial: ideally a faith or community group.]", "[Client testimonial: ideally one where the regulator had questions and you saw it through.]"].map((q) => (
               <figure key={q} className="flex-[0_0_84%] lg:flex-auto snap-start bg-white border border-[#D9DCE5] rounded p-6 flex flex-col gap-4">
-                <blockquote className="text-[17px] leading-7">&ldquo;{q}&rdquo;</blockquote><figcaption className="text-sm text-muted"><strong className="text-ink">[Name]</strong>, [Role], [Organisation]</figcaption>
+                <blockquote className="text-[17px] leading-7"><Ph>&ldquo;{q}&rdquo;</Ph></blockquote><figcaption className="text-sm text-muted"><Ph><strong className="text-ink">[Name]</strong>, [Role], [Organisation]</Ph></figcaption>
               </figure>
             ))}
           </div>

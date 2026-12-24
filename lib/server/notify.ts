@@ -51,7 +51,9 @@ export async function notifyNewEnquiry(leadId: string, siteUrl: string): Promise
         preview: "We'll email you within one working day with times for your free consultation.",
         heading: `Thanks for getting in touch, ${first}`,
         paragraphs: [
-          "We've got your request for a free consultation. Someone from our team will email you within one working day with some times to talk.",
+          l.contact_preference === "phone"
+            ? "We've got your request. Someone from our team will call you within one working day to arrange your free consultation."
+            : "We've got your request for a free consultation. Someone from our team will email you within one working day with some times to talk.",
           "It helps to have to hand: what your group does, roughly what money comes in, and who might be a trustee. Don't worry if you're not sure. That's what the call is for.",
         ],
         button: { label: "Pick a time now", href: `${siteUrl}/book` },
