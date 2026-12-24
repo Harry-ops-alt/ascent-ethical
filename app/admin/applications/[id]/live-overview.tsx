@@ -6,6 +6,8 @@ import { toast } from "@/components/toaster";
 import { nextStage, stageInfo, stageOrder, type AppStage } from "@/lib/stages";
 import type { AppRow } from "@/lib/server/applications";
 import { addNote, addTask, setTaskDone, updateApplication } from "./actions";
+import { TeamManager } from "@/components/live/team-manager";
+import type { PendingInvite, TeamMember } from "@/lib/server/team";
 
 export type TaskRow = { id: string; title: string; owner: string | null; ownerId: string | null; due: string | null; done: string | null; source: string };
 export type Activity = { kind: "note" | "stage" | "created"; at: string; who: string; text: string };
@@ -76,7 +78,7 @@ function Stage({ app, canWork }: { app: AppRow; canWork: boolean }) {
   );
 }
 
-export function LiveOverview({ app, org, tasks, activity, team, managers, canWork, canReassign, me }: { app: AppRow; org: Org; tasks: TaskRow[]; activity: Activity[]; team: Opt[]; managers: Opt[]; canWork: boolean; canReassign: boolean; me: string }) {
+export function LiveOverview({ app, org, tasks, activity, team, managers, canWork, canReassign, me, clientTeam }: { app: AppRow; org: Org; tasks: TaskRow[]; activity: Activity[]; team: Opt[]; managers: Opt[]; canWork: boolean; canReassign: boolean; me: string; clientTeam: { members: TeamMember[]; invites: PendingInvite[] } }) {
   const [pending, run] = useTransition();
   const [note, setNote] = useState("");
   return (
@@ -108,11 +110,14 @@ export function LiveOverview({ app, org, tasks, activity, team, managers, canWor
       <div className="flex flex-col gap-5">
         <Stage app={app} canWork={canWork} />
         <Panel title="Client">
-          <div className="flex items-center gap-2.5"><Avatar name={org?.contact_name ?? app.org} size={34} /><div><p className="font-semibold">{org?.contact_name ?? "No contact yet"}</p><p className="text-xs text-faint">{org?.contact_role ? roleWords[org.contact_role] : ""} · Not invited to the portal yet</p></div></div>
+          <div className="flex items-center gap-2.5"><Avatar name={org?.contact_name ?? app.org} size={34} /><div><p className="font-semibold">{org?.contact_name ?? "No contact yet"}</p><p className="text-xs text-faint">{org?.contact_role ? roleWords[org.contact_role] : ""}{clientTeam.members.some((m) => m.role === "owner") ? " · in the portal" : clientTeam.invites.length ? " · invited" : " · not invited yet"}</p></div></div>
           {org?.contact_email && <a href={`mailto:${org.contact_email}`} className="text-sm text-navy font-semibold inline-flex gap-2 items-center break-all"><Mail className="size-4 flex-none" />{org.contact_email}</a>}
           {org?.contact_phone && <a href={`tel:${org.contact_phone}`} className="text-sm text-navy font-semibold inline-flex gap-2 items-center"><Phone className="size-4" />{org.contact_phone}</a>}
-          <p className="text-xs text-faint">Inviting the client and their team arrives later in this sprint.</p>
         </Panel>
+        <div className="flex flex-col gap-2"><h2 className="text-[15px] font-semibold px-1">Client team in the portal</h2>
+          <TeamManager orgId={app.orgId} members={clientTeam.members} invites={clientTeam.invites} me={me} canManage={canWork} staff compact />
+          {canWork && !clientTeam.members.length && !clientTeam.invites.length && org?.contact_email && <p className="text-xs text-faint px-1">Tip: invite {org.contact_name ?? "the lead contact"} ({org.contact_email}) as Owner.</p>}
+        </div>
         <Panel title="Details">
           <KeyValue rows={[
             ["Reference", app.ref], ["Structure", app.structure], ["Regulator", app.regulator], ["Package", app.package ?? "Not set"],
