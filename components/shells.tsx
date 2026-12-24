@@ -16,6 +16,7 @@ import { usePins } from "@/lib/pins";
 import { settingByKey, settingHref } from "@/lib/settings-registry";
 import { SettingIcon } from "./setting-icon";
 import { SignOut } from "./sign-out";
+import { badgeFor, useCounts } from "./counts";
 import { useSession } from "./session-provider";
 import { Lock } from "lucide-react";
 
@@ -58,6 +59,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
     .map((g) => ({ ...g, items: g.items.filter((it) => can(areaForPath(it.href))) }))
     .filter((g) => g.items.length > 0);
   const { pins } = usePins();
+  const counts = useCounts();
   const shortcuts = pins.map(settingByKey).filter((x) => x && x.roles.includes(staff)).map((x) => x!);
   return (
     <nav aria-label="Admin" className="flex flex-col gap-px">
@@ -87,7 +89,7 @@ function AdminNav({ onNavigate }: { onNavigate?: () => void }) {
                 className={cx("flex items-center gap-2.5 px-2.5 py-[7px] rounded-lg text-sm", on ? "bg-tint text-navy font-semibold" : "text-body font-medium hover:bg-soft")}>
                 <Icon className="size-[18px]" strokeWidth={1.8} />
                 {it.label}
-                {it.badge && <span className={cx("ml-auto rounded-full px-1.5 text-[11px] font-semibold leading-[18px]", on ? "bg-navy text-white" : "bg-soft text-body")}>{it.badge}</span>}
+                {badgeFor(counts, it.href, it.badge) && <span className={cx("ml-auto rounded-full px-1.5 text-[11px] font-semibold leading-[18px]", on ? "bg-navy text-white" : counts && it.href === "/admin/inbox" ? "bg-coral text-white" : "bg-soft text-body")}>{badgeFor(counts, it.href, it.badge)}</span>}
               </Link>
             );
           })}
@@ -165,7 +167,8 @@ export function ClientShell({ children, title, live }: { children: ReactNode; ti
   const { role: rawRole, person } = useRole();
   const role = ["owner", "contributor", "trustee", "viewer"].includes(rawRole) ? rawRole : "owner";
   const [open, setOpen] = useState(false);
-  const items = clientAll.filter((i) => !i.roles || i.roles.includes(role));
+  const counts = useCounts();
+  const items = clientAll.filter((i) => !i.roles || i.roles.includes(role)).map((i) => ({ ...i, badge: badgeFor(counts, i.href, i.badge) }));
   const blocked = clientAll.find((i) => i.roles && !i.roles.includes(role) && isActive(path, i));
   const tabs = items.filter((i) => i.tab).slice(0, 4);
   const extras = items.filter((i) => i.extra);
@@ -182,7 +185,7 @@ export function ClientShell({ children, title, live }: { children: ReactNode; ti
               <Link key={it.href} href={it.href} aria-current={on ? "page" : undefined}
                 className={cx("flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm", on ? "bg-tint text-navy font-semibold" : "text-body font-medium hover:bg-soft")}>
                 <Icon className="size-5" strokeWidth={1.8} />{it.label}
-                {it.badge && !on && !live && <span className="ml-auto rounded-full bg-coral text-white px-1.5 text-[11px] font-semibold leading-[18px]">{it.badge}</span>}
+                {it.badge && !on && <span className="ml-auto rounded-full bg-coral text-white px-1.5 text-[11px] font-semibold leading-[18px]">{it.badge}</span>}
               </Link>
             );
           })}

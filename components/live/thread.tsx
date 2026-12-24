@@ -5,7 +5,7 @@ import { Lock, MessageCircle, Send } from "lucide-react";
 import { Avatar, EmptyState, cx } from "@/components/ui";
 import { toast } from "@/components/toaster";
 import { supabaseBrowser } from "@/lib/supabase/client";
-import { postMessage } from "@/lib/server/message-actions";
+import { markRead, postMessage } from "@/lib/server/message-actions";
 import type { ThreadMessage } from "@/lib/server/messages";
 
 const time = (d: string) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }).format(new Date(d));
@@ -27,6 +27,9 @@ export function Thread({ appId, messages, me, side, canPost, canNote, emptyText 
     return () => { db.removeChannel(ch); };
   }, [appId, router]);
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [messages.length]);
+  // Opening the conversation, or a new message arriving while it's open, counts as read.
+  const lastId = messages.at(-1)?.id;
+  useEffect(() => { markRead(appId).then(() => router.refresh()).catch(() => undefined); }, [appId, lastId, router]);
   const send = () => {
     if (!draft.trim()) return;
     const internal = mode === "note";
