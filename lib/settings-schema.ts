@@ -38,6 +38,11 @@ export const settingForms: Record<string, SettingForm> = {
         { name: "client_email", label: "Email for clients", type: "email" },
         { name: "not_offered", label: "What we don't do (shown on the site and in the terms)", type: "text" },
       ] },
+      { title: "Bank details for transfers", sub: "Shown to clients who pay by bank transfer. Use the business account in Ascent Ethical Ltd's name.", fields: [
+        { name: "bank_account_name", label: "Account name", type: "text", proposed: true },
+        { name: "bank_sort_code", label: "Sort code", type: "text", placeholder: "00-00-00", proposed: true },
+        { name: "bank_account_number", label: "Account number", type: "text", placeholder: "8 digits", proposed: true },
+      ] },
     ],
   },
   quotes: {

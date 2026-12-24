@@ -18,7 +18,7 @@ const forClient: Record<string, string> = {
   registered: "Congratulations, you're a registered charity!",
 };
 
-export function LiveDesk({ name, portal, last }: { name: string; portal: Portal; last: ThreadMessage | null }) {
+export function LiveDesk({ name, portal, last, quoteWaiting }: { name: string; portal: Portal; last: ThreadMessage | null; quoteWaiting?: boolean }) {
   const first = name.split(" ")[0] || "there";
   const app = portal.app;
   const idx = app ? Math.max(stageOrder.indexOf(app.stage), 0) : 0;
@@ -30,6 +30,7 @@ export function LiveDesk({ name, portal, last }: { name: string; portal: Portal;
         <h1 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em]">Good {hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening"}, {first}</h1>
         <p className="text-[15px] text-muted">{portal.orgName} · You&apos;re {clientRoleInfo[portal.role].article} {clientRoleInfo[portal.role].label}</p>
       </div>
+      {quoteWaiting && <Link href="/portal/quote" className="rounded-card bg-navy text-white p-5 flex flex-wrap items-center justify-between gap-3"><span><span className="block text-lg font-semibold">Your fixed-price quote is ready</span><span className="text-sm text-[#CFCDE4]">Read it, add any set-up services you&apos;d like, and accept.</span></span><span className="h-10 px-4 rounded-[10px] bg-white text-navy text-sm font-semibold inline-flex items-center">See your quote</span></Link>}
       {app ? (
         <section className="bg-white border border-line rounded-card shadow-card p-5 flex flex-col gap-4">
           <div className="flex flex-wrap justify-between items-start gap-3"><div><p className="text-[13px] text-muted">Where your application is</p><p className="text-xl font-semibold">{stageInfo(app.stage).label}</p></div><span className="text-xs text-faint">{app.ref}</span></div>

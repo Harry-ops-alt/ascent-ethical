@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Construction } from "lucide-react";
 
 /** Portal pages that are real so far. The rest say when they arrive, rather than showing sample data. */
-const live = ["/portal", "/portal/application", "/portal/messages", "/portal/team"];
+const live = ["/portal", "/portal/application", "/portal/messages", "/portal/team", "/portal/quote", "/portal/payments"];
 const comingIn: [string, string, number][] = [
   ["/portal/application/", "This part of your application", 5], ["/portal/documents", "Documents", 5], ["/portal/payments", "Payments", 4], ["/portal/quote", "Your quote", 4],
   ["/portal/payment-received", "Payments", 4], ["/portal/services", "Services", 10], ["/portal/registered", "Registration", 8], ["/portal/assist", "Ask Assist", 6], ["/portal/account", "Your account", 4],
