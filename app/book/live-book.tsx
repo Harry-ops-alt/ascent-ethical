@@ -5,11 +5,13 @@ import { PublicHeader } from "@/components/public-header";
 import { Alert, Field, Input, Select, Textarea, TickList } from "@/components/ui";
 import { ChoiceTiles } from "@/components/choice";
 import { sendEnquiry, type EnquiryResult } from "./actions";
+import { CalEmbed } from "./cal-embed";
 
 const nations = [{ value: "", label: "Choose one" }, { value: "england_wales", label: "England or Wales" }, { value: "scotland", label: "Scotland" }, { value: "northern_ireland", label: "Northern Ireland" }, { value: "unsure", label: "Not sure yet" }];
 
 /** Until the Cal.com calendar is added, visitors ask for a consultation and we reply with times. */
-export function LiveBook({ referrer }: { referrer: string | null }) {
+export function LiveBook({ referrer, refCode, calLink }: { referrer: string | null; refCode: string | null; calLink: string | null }) {
+  const [useForm, setUseForm] = useState(!calLink);
   const [started, setStarted] = useState(0);
   const [talk, setTalk] = useState("video");
   const [result, setResult] = useState<EnquiryResult | null>(null);
@@ -27,7 +29,14 @@ export function LiveBook({ referrer }: { referrer: string | null }) {
             <TickList items={["Video or phone, whichever suits you", "Honest advice, even if you're not ready yet", "A fixed-price quote after the call"]} />
             <div className="flex gap-4 text-sm text-muted"><span className="inline-flex gap-1.5 items-center"><Calendar className="size-4" />30 minutes</span><span className="inline-flex gap-1.5 items-center"><Phone className="size-4" />Video or phone</span></div>
           </aside>
-          {result?.ok ? (
+          {!useForm && calLink ? (
+            <section className="bg-white border border-line rounded-card shadow-card p-3 sm:p-4 flex flex-col gap-3">
+              <div className="px-2 pt-2"><h2 className="text-lg font-semibold">Pick a time</h2><p className="text-sm text-muted">Times are shown in your time zone. You&apos;ll get a confirmation email straight away.</p></div>
+              {referrer && <div className="px-2"><Alert tone="ok" title={`Referred by ${referrer}`}>We&apos;ll let them know you booked.</Alert></div>}
+              <CalEmbed link={calLink} refCode={refCode} />
+              <p className="px-2 pb-2 text-sm text-muted">None of these times work? <button type="button" onClick={() => setUseForm(true)} className="font-semibold text-navy">Ask us to get in touch instead</button></p>
+            </section>
+          ) : result?.ok ? (
             <section className="bg-white border border-line rounded-card shadow-card p-8 flex flex-col items-center text-center gap-3" role="status">
               <span className="size-14 rounded-full bg-ok flex items-center justify-center"><Check className="size-7 text-white" strokeWidth={3} /></span>
               <h2 className="text-2xl font-semibold">{result.repeat ? "Thanks, we've added that" : "Thank you, we've got your request"}</h2>
@@ -51,6 +60,7 @@ export function LiveBook({ referrer }: { referrer: string | null }) {
               {!referrer && <Field label="Referral code (optional)" help="If someone gave you a code, add it here."><Input name="code" autoCapitalize="characters" className="max-w-[220px]" /></Field>}
               <div aria-hidden className="absolute -left-[9999px]"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
               <button disabled={pending} className="h-12 rounded-xl bg-navy text-white font-semibold disabled:opacity-60">{pending ? "Sending…" : "Ask for a consultation"}</button>
+              {calLink && <button type="button" onClick={() => setUseForm(false)} className="text-sm font-semibold text-navy">Back to the calendar</button>}
               <p className="text-[13px] text-muted">We only use your details to reply to you. See our privacy notice.</p>
             </form>
           )}

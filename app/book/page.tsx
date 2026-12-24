@@ -15,5 +15,7 @@ export default async function Book() {
     const { data } = await supabaseAdmin().from("partners").select("name").eq("active", true).ilike("referral_code", code).maybeSingle();
     referrer = data?.name ?? null;
   }
-  return <LiveBook referrer={referrer} />;
+  // Once Cal.com is connected, NEXT_PUBLIC_CAL_LINK holds the booking link, for example "ascent-ethical/consultation".
+  const calLink = process.env.NEXT_PUBLIC_CAL_LINK?.replace(/^https?:\/\/cal\.com\//, "").replace(/^\/+|\/+$/g, "") || null;
+  return <LiveBook referrer={referrer} refCode={referrer ? code : null} calLink={calLink} />;
 }

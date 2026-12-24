@@ -40,7 +40,7 @@ async function partnerFor(code: string | null) {
  * everything is checked here first. A repeat enquiry from the same email within 90 days updates the
  * open one instead of making a duplicate.
  */
-export async function saveEnquiry(i: EnquiryInput): Promise<{ id: string; isNew: boolean; partnerId: string | null; codeProblem: boolean }> {
+export async function saveEnquiry(i: EnquiryInput, opts: { useCookie?: boolean } = {}): Promise<{ id: string; isNew: boolean; partnerId: string | null; codeProblem: boolean }> {
   const db = supabaseAdmin();
   const email = i.email.trim().toLowerCase();
   const since = new Date(Date.now() - 90 * 86400_000).toISOString();
@@ -49,8 +49,8 @@ export async function saveEnquiry(i: EnquiryInput): Promise<{ id: string; isNew:
   const open = (earlier ?? []).find((l) => !["won", "lost"].includes(l.status));
   const existingPartnerId = (earlier ?? []).find((l) => l.partner_id)?.partner_id ?? null;
 
-  const jar = await cookies();
-  const cookieCode = cleanCode(jar.get(REF_COOKIE)?.value);
+  // A Cal.com webhook comes from Cal's servers, not the visitor's browser, so it has no referral cookie.
+  const cookieCode = opts.useCookie === false ? null : cleanCode((await cookies()).get(REF_COOKIE)?.value);
   const typedCode = cleanCode(i.code);
   const [cookiePartnerId, typedPartnerId] = await Promise.all([partnerFor(cookieCode), partnerFor(typedCode)]);
   const pick = pickReferral({ existingPartnerId, cookiePartnerId, typedPartnerId });
