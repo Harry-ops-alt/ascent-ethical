@@ -24,7 +24,9 @@ export function checkEnquiry(i: EnquiryInput): Record<string, string> {
   const e: Record<string, string> = {};
   if (i.name.trim().length < 2) e.name = "Tell us your name";
   if (!emailOk(i.email.trim())) e.email = "Enter your email address, like name@yourcharity.org";
-  if (i.phone && !/^[+()\d\s-]{7,20}$/.test(i.phone.trim())) e.phone = "Check your phone number";
+  const digits = (i.phone ?? "").replace(/\D/g, "");
+  if (!digits) e.phone = "Add a phone number so we can reach you";
+  else if (!/^[+()\d\s-]+$/.test(i.phone!.trim()) || digits.length < 10 || digits.length > 15) e.phone = "Check your phone number, for example 07700 900123";
   if ((i.about ?? "").length > 2000) e.about = "Keep this under 2,000 characters";
   return e;
 }

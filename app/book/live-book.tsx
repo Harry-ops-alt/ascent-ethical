@@ -51,7 +51,7 @@ export function LiveBook({ referrer, refCode, calLink }: { referrer: string | nu
               <div className="grid sm:grid-cols-2 gap-3">
                 <Field label="Your name" error={errors.name}><Input name="name" autoComplete="name" aria-invalid={!!errors.name} /></Field>
                 <Field label="Email" error={errors.email}><Input name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} /></Field>
-                <Field label="Mobile (optional)" error={errors.phone}><Input name="phone" type="tel" autoComplete="tel" aria-invalid={!!errors.phone} /></Field>
+                <Field label="Mobile" error={errors.phone}><Input name="phone" type="tel" autoComplete="tel" aria-invalid={!!errors.phone} /></Field>
                 <Field label="Group or charity name (optional)"><Input name="org" autoComplete="organization" /></Field>
               </div>
               <Field label="Where will the charity be based?"><Select name="nation" options={nations} defaultValue="" /></Field>
