@@ -55,6 +55,7 @@ export async function POST(request: NextRequest) {
     contactPreference: b.phone ? "phone" : "video", code: b.ref ?? undefined,
     source: "booking", consultationAt: b.start, bookingRef: b.uid,
   }, { useCookie: false });
-  if (saved.isNew) await notifyNewEnquiry(saved.id, request.nextUrl.origin).catch((e) => console.error("enquiry alert failed", e));
+  // Alert the team for every new booking, even when the person had already asked through the form.
+  await notifyNewEnquiry(saved.id, request.nextUrl.origin).catch((e) => console.error("enquiry alert failed", e));
   return NextResponse.json({ ok: true });
 }
