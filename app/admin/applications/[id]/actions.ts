@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { getSession } from "@/lib/session";
 import { supabaseServer } from "@/lib/supabase/server";
 import { stageOrder, type AppStage } from "@/lib/stages";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
 type Result = { ok: boolean; message: string };
 const workers = ["super_admin", "case_officer", "compliance"];
@@ -34,6 +35,13 @@ export async function updateApplication(id: string, change: { stage?: string; ne
   const db = await supabaseServer();
   const { error } = await db.from("applications").update(patch as never).eq("id", id);
   if (error) return { ok: false, message: error.message };
+  // Milestone invoices fall due when the application reaches them. Compliance sign-off gets its own step in
+  // Sprint 8; until then both milestones fall due on submission. Done with the service key, as only Finance writes invoices.
+  const events = change.stage === "submitted" ? ["compliance_signoff", "submission"] : change.stage === "registered" ? ["registration"] : [];
+  if (events.length) {
+    const due = new Date(Date.now() + 7 * 86400_000).toISOString().slice(0, 10);
+    await supabaseAdmin().from("invoices").update({ status: "open", due_at: due }).eq("application_id", id).eq("status", "draft").in("due_event", events);
+  }
   done(id);
   return { ok: true, message: change.stage ? "Stage updated." : "Saved." };
 }

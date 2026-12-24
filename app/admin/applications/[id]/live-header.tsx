@@ -19,10 +19,10 @@ const tabsFor = (base: string, unread: number) => [
 
 /** Which sprint brings each tab, while it isn't built yet. */
 const comingIn: [string, string, number][] = [
-  ["/intake", "Intake answers", 5], ["/documents", "Documents", 5], ["/trustees", "Trustees", 7], ["/payments", "Payments", 4],
-  ["/regulator", "Regulator", 8], ["/audit", "Audit log", 3], ["/drafting", "Drafting", 6], ["/submit", "Submission", 8], ["/fill", "Filling in the form", 5], ["/send-quote", "Sending the quote", 4],
+  ["/intake", "Intake answers", 5], ["/documents", "Documents", 5], ["/trustees", "Trustees", 7], 
+  ["/regulator", "Regulator", 8], ["/audit", "Audit log", 3], ["/drafting", "Drafting", 6], ["/submit", "Submission", 8], ["/fill", "Filling in the form", 5],
 ];
-const live = ["/messages"];
+const live = ["/messages", "/send-quote", "/payments"];
 
 export function LiveAppHeader({ app, role, unread = 0 }: { app: AppRow; role: string | null; unread?: number }) {
   const path = usePathname();
@@ -40,7 +40,7 @@ export function LiveAppHeader({ app, role, unread = 0 }: { app: AppRow; role: st
             <p className="text-sm text-muted">{app.ref} · {app.structure} · {app.regulator}{app.package ? ` · ${app.package}` : ""}{app.contact ? ` · Lead contact ${app.contact}` : ""}</p>
           </div>
         </div>
-        {role !== "finance" && <div className="flex flex-wrap gap-2"><Link href={`${base}/messages`} className="h-10 px-4 rounded-[10px] border border-line shadow-card text-sm font-semibold inline-flex items-center gap-2">Message client{unread > 0 && <span className="rounded-full bg-coral text-white px-1.5 text-[11px] leading-[18px]">{unread} new</span>}</Link></div>}
+        {<div className="flex flex-wrap gap-2">{["quote", "intake"].includes(app.stage) && <Link href={`${base}/send-quote`} className="h-10 px-4 rounded-[10px] bg-navy text-white text-sm font-semibold inline-flex items-center">Quote</Link>}{role !== "finance" && <Link href={`${base}/messages`} className="h-10 px-4 rounded-[10px] border border-line shadow-card text-sm font-semibold inline-flex items-center gap-2">Message client{unread > 0 && <span className="rounded-full bg-coral text-white px-1.5 text-[11px] leading-[18px]">{unread} new</span>}</Link>}</div>}
       </div>
       <section className="hidden md:block bg-white border border-line rounded-card shadow-card px-5 pt-5 pb-4">
         <Stepper steps={stageOrder.map((s) => stageInfo(s).label)} current={idx} subs={stageOrder.map((_, i) => (i === idx ? app.due.label : ""))} />

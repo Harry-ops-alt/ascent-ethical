@@ -494,42 +494,67 @@ export type Database = {
       invoices: {
         Row: {
           amount_pence: number
+          application_id: string | null
           created_at: string
           due_at: string | null
+          due_event: string | null
           id: string
           label: string
           org_id: string
+          paid_at: string | null
+          position: number
           provider_ref: string | null
           quote_id: string | null
+          ref: string | null
+          registration_pence: number
           status: string
           subscription_id: string | null
         }
         ComputedFields: never
         Insert: {
           amount_pence: number
+          application_id?: string | null
           created_at?: string
           due_at?: string | null
+          due_event?: string | null
           id?: string
           label: string
           org_id: string
+          paid_at?: string | null
+          position?: number
           provider_ref?: string | null
           quote_id?: string | null
+          ref?: string | null
+          registration_pence?: number
           status?: string
           subscription_id?: string | null
         }
         Update: {
           amount_pence?: number
+          application_id?: string | null
           created_at?: string
           due_at?: string | null
+          due_event?: string | null
           id?: string
           label?: string
           org_id?: string
+          paid_at?: string | null
+          position?: number
           provider_ref?: string | null
           quote_id?: string | null
+          ref?: string | null
+          registration_pence?: number
           status?: string
           subscription_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "invoices_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "invoices_org_id_fkey"
             columns: ["org_id"]
@@ -922,9 +947,12 @@ export type Database = {
           created_at: string
           id: string
           invoice_id: string
+          note: string | null
           provider: string
           provider_ref: string | null
+          received_on: string | null
           recorded_by: string | null
+          reference: string | null
           status: string
         }
         ComputedFields: never
@@ -935,9 +963,12 @@ export type Database = {
           created_at?: string
           id?: string
           invoice_id: string
+          note?: string | null
           provider: string
           provider_ref?: string | null
+          received_on?: string | null
           recorded_by?: string | null
+          reference?: string | null
           status?: string
         }
         Update: {
@@ -947,9 +978,12 @@ export type Database = {
           created_at?: string
           id?: string
           invoice_id?: string
+          note?: string | null
           provider?: string
           provider_ref?: string | null
+          received_on?: string | null
           recorded_by?: string | null
+          reference?: string | null
           status?: string
         }
         Relationships: [
@@ -1009,8 +1043,10 @@ export type Database = {
           catalogue_item_id: string | null
           description: string
           id: string
+          position: number
           quantity: number
           quote_id: string
+          registration: boolean
           unit_price_pence: number
         }
         ComputedFields: never
@@ -1018,16 +1054,20 @@ export type Database = {
           catalogue_item_id?: string | null
           description: string
           id?: string
+          position?: number
           quantity?: number
           quote_id: string
+          registration?: boolean
           unit_price_pence: number
         }
         Update: {
           catalogue_item_id?: string | null
           description?: string
           id?: string
+          position?: number
           quantity?: number
           quote_id?: string
+          registration?: boolean
           unit_price_pence?: number
         }
         Relationships: [
@@ -1050,42 +1090,79 @@ export type Database = {
       quotes: {
         Row: {
           accepted_at: string | null
+          accepted_by: string | null
           application_id: string | null
           created_at: string
           created_by: string | null
+          discount_approved_by: string | null
           discount_pence: number
           expires_at: string | null
           id: string
+          note: string | null
+          opened_at: string | null
           org_id: string
+          ref: string | null
+          registration_pence: number | null
           schedule: NonNullable<Json>
+          sent_at: string | null
+          sent_by: string | null
           status: string
+          total_pence: number | null
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
           accepted_at?: string | null
+          accepted_by?: string | null
           application_id?: string | null
           created_at?: string
           created_by?: string | null
+          discount_approved_by?: string | null
           discount_pence?: number
           expires_at?: string | null
           id?: string
+          note?: string | null
+          opened_at?: string | null
           org_id: string
+          ref?: string | null
+          registration_pence?: number | null
           schedule?: NonNullable<Json>
+          sent_at?: string | null
+          sent_by?: string | null
           status?: string
+          total_pence?: number | null
+          updated_at?: string
         }
         Update: {
           accepted_at?: string | null
+          accepted_by?: string | null
           application_id?: string | null
           created_at?: string
           created_by?: string | null
+          discount_approved_by?: string | null
           discount_pence?: number
           expires_at?: string | null
           id?: string
+          note?: string | null
+          opened_at?: string | null
           org_id?: string
+          ref?: string | null
+          registration_pence?: number | null
           schedule?: NonNullable<Json>
+          sent_at?: string | null
+          sent_by?: string | null
           status?: string
+          total_pence?: number | null
+          updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "quotes_accepted_by_fkey"
+            columns: ["accepted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "quotes_application_id_fkey"
             columns: ["application_id"]
@@ -1101,10 +1178,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "quotes_discount_approved_by_fkey"
+            columns: ["discount_approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "quotes_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organisations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_sent_by_fkey"
+            columns: ["sent_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]

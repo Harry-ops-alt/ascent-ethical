@@ -39,7 +39,8 @@ async function sendInviteEmail(o: { email: string; token: string; orgName: strin
 }
 
 /** Creates (or refreshes) an invite and emails it. The caller has already checked permission. */
-export async function issueInvite(o: { orgId: string; email: string; role: ClientRole; invitedBy: string }) {
+/** With send: false, nothing is emailed and the link is returned, so another email (the quote) can carry it. */
+export async function issueInvite(o: { orgId: string; email: string; role: ClientRole; invitedBy: string; send?: boolean }): Promise<string> {
   const db = supabaseAdmin();
   const email = o.email.trim().toLowerCase();
   const [{ data: org }, { data: inviter }, { data: existing }] = await Promise.all([
@@ -55,7 +56,8 @@ export async function issueInvite(o: { orgId: string; email: string; role: Clien
     ? await db.from("invites").update(row).eq("id", existing.id)
     : await db.from("invites").insert({ ...row, org_id: o.orgId, email });
   if (error) throw new Error(error.message);
-  await sendInviteEmail({ email, token, orgName: org.proposed_name, inviter: inviter?.full_name || "Your case manager", role: o.role, expiresAt });
+  if (o.send !== false) await sendInviteEmail({ email, token, orgName: org.proposed_name, inviter: inviter?.full_name || "Your case manager", role: o.role, expiresAt });
+  return `${await site()}/invite/${token}`;
 }
 
 export type InviteView = { id: string; orgId: string; orgName: string; email: string; role: ClientRole; inviter: string; expiresAt: string };
@@ -97,7 +99,9 @@ export async function acceptInvite(token: string, name: string): Promise<{ ok: t
   await db.from("invites").update({ accepted_at: new Date().toISOString() }).eq("id", inv.id);
   const { data: link, error } = await db.auth.admin.generateLink({ type: "magiclink", email: inv.email });
   if (error || !link.properties?.hashed_token) return { ok: false, message: "You've joined. Sign in with your email to continue." };
-  return { ok: true, signIn: `/auth/confirm?token_hash=${encodeURIComponent(link.properties.hashed_token)}&type=email&next=/portal` };
+  const { data: waiting } = await db.from("quotes").select("id").eq("org_id", inv.orgId).in("status", ["sent", "opened"]).limit(1).maybeSingle();
+  const next = waiting && inv.role === "owner" ? "/portal/quote" : "/portal";
+  return { ok: true, signIn: `/auth/confirm?token_hash=${encodeURIComponent(link.properties.hashed_token)}&type=email&next=${next}` };
 }
 
 /** Sends the one reminder each invite gets, with a fresh link. Run once a day. */
