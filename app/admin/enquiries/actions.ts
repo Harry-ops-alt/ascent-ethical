@@ -46,10 +46,11 @@ export async function addEnquiry(fd: FormData): Promise<Result> {
   const s = await editor();
   if (!s) return { ok: false, message: "Your role can't add enquiries." };
   const input = { name: String(fd.get("name") ?? ""), email: String(fd.get("email") ?? ""), phone: String(fd.get("phone") ?? ""), about: String(fd.get("about") ?? ""), source: "website" as const };
-  const errs = checkEnquiry({ ...input, email: input.email || "none@example.org" });
+  const errs = checkEnquiry({ ...input, email: input.email || "none@example.org", phone: input.phone || "07700900000" });
   if (errs.name) return { ok: false, message: errs.name };
   if (input.email && checkEnquiry(input).email) return { ok: false, message: "Check the email address." };
   if (!input.email && !input.phone) return { ok: false, message: "Add an email address or a phone number." };
+  if (input.phone && checkEnquiry({ ...input, email: input.email || "none@example.org" }).phone) return { ok: false, message: "Check the phone number." };
   const source = ["phone", "email", "event", "manual"].includes(String(fd.get("source"))) ? String(fd.get("source")) : "manual";
   const db = await supabaseServer();
   const { data, error } = await db.from("leads").insert({
