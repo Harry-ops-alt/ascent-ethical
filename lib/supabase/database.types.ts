@@ -658,6 +658,40 @@ export type Database = {
           },
         ]
       }
+      message_reads: {
+        Row: {
+          application_id: string
+          last_read_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          last_read_at?: string
+          user_id: string
+        }
+        Update: {
+          application_id?: string
+          last_read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "message_reads_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "message_reads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       messages: {
         Row: {
           application_id: string
@@ -1487,7 +1521,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      message_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          application_id: string
+          last_at: string
+          last_author: string
+          last_body: string
+          last_from_staff: boolean
+          unread: number
+        }[]
+      }
     }
     Enums: {
       app_stage:

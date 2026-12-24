@@ -6,13 +6,13 @@ import { Chip, Crumbs, LinkTabs, Stepper } from "@/components/ui";
 import { stageInfo, stageOrder } from "@/lib/stages";
 import type { AppRow } from "@/lib/server/applications";
 
-const tabsFor = (base: string) => [
+const tabsFor = (base: string, unread: number) => [
   { label: "Overview", href: base },
   { label: "Intake answers", href: `${base}/intake` },
   { label: "Documents", href: `${base}/documents` },
   { label: "Trustees", href: `${base}/trustees` },
   { label: "Payments", href: `${base}/payments` },
-  { label: "Messages", href: `${base}/messages` },
+  { label: unread ? `Messages (${unread} new)` : "Messages", href: `${base}/messages` },
   { label: "Regulator", href: `${base}/regulator` },
   { label: "Audit log", href: `${base}/audit` },
 ];
@@ -24,11 +24,11 @@ const comingIn: [string, string, number][] = [
 ];
 const live = ["/messages"];
 
-export function LiveAppHeader({ app, role }: { app: AppRow; role: string | null }) {
+export function LiveAppHeader({ app, role, unread = 0 }: { app: AppRow; role: string | null; unread?: number }) {
   const path = usePathname();
   const base = `/admin/applications/${app.id}`;
   const idx = Math.max(stageOrder.indexOf(app.stage), 0);
-  const tabs = tabsFor(base).filter((t) => role !== "finance" || ["Overview", "Payments", "Audit log"].includes(t.label));
+  const tabs = tabsFor(base, unread).filter((t) => role !== "finance" || ["Overview", "Payments", "Audit log"].includes(t.label));
   return (
     <>
       <Crumbs items={[{ label: "Applications", href: "/admin/applications" }, { label: app.ref }]} />
@@ -40,7 +40,7 @@ export function LiveAppHeader({ app, role }: { app: AppRow; role: string | null 
             <p className="text-sm text-muted">{app.ref} · {app.structure} · {app.regulator}{app.package ? ` · ${app.package}` : ""}{app.contact ? ` · Lead contact ${app.contact}` : ""}</p>
           </div>
         </div>
-        {role !== "finance" && <div className="flex flex-wrap gap-2"><Link href={`${base}/messages`} className="h-10 px-4 rounded-[10px] border border-line shadow-card text-sm font-semibold inline-flex items-center">Message client</Link></div>}
+        {role !== "finance" && <div className="flex flex-wrap gap-2"><Link href={`${base}/messages`} className="h-10 px-4 rounded-[10px] border border-line shadow-card text-sm font-semibold inline-flex items-center gap-2">Message client{unread > 0 && <span className="rounded-full bg-coral text-white px-1.5 text-[11px] leading-[18px]">{unread} new</span>}</Link></div>}
       </div>
       <section className="hidden md:block bg-white border border-line rounded-card shadow-card px-5 pt-5 pb-4">
         <Stepper steps={stageOrder.map((s) => stageInfo(s).label)} current={idx} subs={stageOrder.map((_, i) => (i === idx ? app.due.label : ""))} />

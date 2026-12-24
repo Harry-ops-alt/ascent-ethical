@@ -66,3 +66,11 @@ async function notify(appId: string, authorId: string, authorName: string, fromS
     },
   })));
 }
+
+/** Marks a conversation as read up to now, for this person. */
+export async function markRead(appId: string): Promise<void> {
+  const s = await getSession();
+  if (!s || !/^[0-9a-f-]{36}$/i.test(appId)) return;
+  const db = await supabaseServer();
+  await db.from("message_reads").upsert({ user_id: s.userId, application_id: appId, last_read_at: new Date().toISOString() });
+}
