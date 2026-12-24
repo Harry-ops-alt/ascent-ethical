@@ -12,6 +12,7 @@
     "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
+    "@calcom/embed-react": "^1.5.3",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@supabase/ssr": "^0.12.7",
