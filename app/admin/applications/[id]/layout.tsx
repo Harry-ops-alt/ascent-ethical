@@ -18,6 +18,5 @@ export default async function AppLayout({ children, params }: { children: React.
   return (<><AppHeader app={app} /><AppTabGuard id={app.id} assignedTo={app.owner}>{children}</AppTabGuard></>);
 }
 
-export function generateStaticParams() {
-  return hasSupabase ? [] : ApplicationService.list().map((a) => ({ id: a.id }));
-}
+// Built when opened, never ahead of time: each application needs the signed-in person's access.
+export const dynamic = "force-dynamic";

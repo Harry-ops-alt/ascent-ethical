@@ -44,6 +44,9 @@ body { background: #fff; color: var(--color-ink); font-family: var(--font-sans);
 :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; border-radius: 6px; }
 .tabular { font-variant-numeric: tabular-nums; }
 summary { list-style: none; cursor: pointer; }
+/* Anything clickable shows the hand pointer; anything switched off shows that it can't be clicked. */
+button:not(:disabled), [role="button"], [role="tab"], [role="radio"], [role="switch"], select:not(:disabled), label[for], input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) { cursor: pointer; }
+button:disabled, select:disabled, input:disabled, textarea:disabled { cursor: not-allowed; }
 summary::-webkit-details-marker { display: none; }
 details[open] > summary .chev { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
