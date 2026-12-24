@@ -24,7 +24,7 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
   const rows: LeadRow[] = (leads ?? []).map((l) => ({
     id: l.id, name: l.contact_name, email: l.email, phone: l.phone, org: l.org_name, about: l.about, source: l.source,
     code: l.referral_code, partnerId: l.partner_id, jurisdiction: l.jurisdiction, talk: l.contact_preference,
-    status: l.status, notes: l.notes, staffNotes: l.staff_notes, assignedTo: l.assigned_to, lostReason: l.lost_reason,
+    status: l.status, notes: l.notes, staffNotes: l.staff_notes, organisationId: l.organisation_id, assignedTo: l.assigned_to, lostReason: l.lost_reason,
     consultationAt: l.consultation_at, createdAt: l.created_at, updatedAt: l.updated_at,
   }));
   const { id } = await searchParams;
