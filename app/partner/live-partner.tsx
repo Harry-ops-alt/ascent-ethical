@@ -5,7 +5,7 @@ import { Avatar, Chip, EmptyState, type Tone } from "@/components/ui";
 
 const stages: Record<string, [string, Tone]> = {
   new: ["Enquiry received", "info"], contacted: ["Enquiry received", "info"], consultation_booked: ["Consultation booked", "navy"],
-  quoted: ["Quote sent", "warn"], won: ["Became a client", "ok"], lost: ["Not going ahead", "mute"],
+  quoted: ["Application started", "warn"], won: ["Became a client", "ok"], lost: ["Not going ahead", "mute"],
 };
 const colours = ["#1E1850", "#2F6FDB", "#6D5BD0", "#0F766E", "#C2410C", "#1E7A4F"];
 const fmt = (d: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(d));

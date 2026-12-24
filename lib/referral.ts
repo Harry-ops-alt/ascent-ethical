@@ -25,7 +25,7 @@ export const leadStatuses = [
   { value: "new", label: "New", tone: "info" },
   { value: "contacted", label: "Contacted", tone: "warn" },
   { value: "consultation_booked", label: "Consultation booked", tone: "navy" },
-  { value: "quoted", label: "Quoted", tone: "warn" },
+  { value: "quoted", label: "Application started", tone: "warn" },
   { value: "won", label: "Became a client", tone: "ok" },
   { value: "lost", label: "Not going ahead", tone: "mute" },
 ] as const;

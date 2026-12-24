@@ -18,17 +18,21 @@ export type Database = {
         Row: {
           case_manager_id: string | null
           created_at: string
+          deadline_note: string | null
           fixed_fee_pence: number | null
           id: string
           kind: string
+          lead_id: string | null
           next_step: string | null
           org_id: string
           package: string | null
           partner_id: string | null
+          priority: string
           ref: string
           registered_at: string | null
           sla_due_at: string | null
           stage: Database["public"]["Enums"]["app_stage"]
+          stage_changed_at: string
           submitted_at: string | null
           updated_at: string
         }
@@ -36,34 +40,42 @@ export type Database = {
         Insert: {
           case_manager_id?: string | null
           created_at?: string
+          deadline_note?: string | null
           fixed_fee_pence?: number | null
           id?: string
           kind?: string
+          lead_id?: string | null
           next_step?: string | null
           org_id: string
           package?: string | null
           partner_id?: string | null
-          ref: string
+          priority?: string
+          ref?: string
           registered_at?: string | null
           sla_due_at?: string | null
           stage?: Database["public"]["Enums"]["app_stage"]
+          stage_changed_at?: string
           submitted_at?: string | null
           updated_at?: string
         }
         Update: {
           case_manager_id?: string | null
           created_at?: string
+          deadline_note?: string | null
           fixed_fee_pence?: number | null
           id?: string
           kind?: string
+          lead_id?: string | null
           next_step?: string | null
           org_id?: string
           package?: string | null
           partner_id?: string | null
+          priority?: string
           ref?: string
           registered_at?: string | null
           sla_due_at?: string | null
           stage?: Database["public"]["Enums"]["app_stage"]
+          stage_changed_at?: string
           submitted_at?: string | null
           updated_at?: string
         }
@@ -74,6 +86,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "staff_members"
             referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "applications_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "applications_org_id_fkey"
@@ -740,11 +759,17 @@ export type Database = {
           charity_number: string | null
           colour: string | null
           company_number: string | null
+          contact_email: string | null
+          contact_name: string | null
+          contact_phone: string | null
+          contact_role: string | null
           created_at: string
           id: string
+          income_band: string | null
           jurisdiction: Database["public"]["Enums"]["jurisdiction"] | null
           operates_in: Database["public"]["Enums"]["jurisdiction"][]
           proposed_name: string
+          purpose: string | null
           registered_name: string | null
           structure: Database["public"]["Enums"]["structure"] | null
           year_end: string | null
@@ -754,11 +779,17 @@ export type Database = {
           charity_number?: string | null
           colour?: string | null
           company_number?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contact_role?: string | null
           created_at?: string
           id?: string
+          income_band?: string | null
           jurisdiction?: Database["public"]["Enums"]["jurisdiction"] | null
           operates_in?: Database["public"]["Enums"]["jurisdiction"][]
           proposed_name: string
+          purpose?: string | null
           registered_name?: string | null
           structure?: Database["public"]["Enums"]["structure"] | null
           year_end?: string | null
@@ -767,11 +798,17 @@ export type Database = {
           charity_number?: string | null
           colour?: string | null
           company_number?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contact_phone?: string | null
+          contact_role?: string | null
           created_at?: string
           id?: string
+          income_band?: string | null
           jurisdiction?: Database["public"]["Enums"]["jurisdiction"] | null
           operates_in?: Database["public"]["Enums"]["jurisdiction"][]
           proposed_name?: string
+          purpose?: string | null
           registered_name?: string | null
           structure?: Database["public"]["Enums"]["structure"] | null
           year_end?: string | null
@@ -1450,16 +1487,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      my_referrals: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          created_at: string
-          id: string
-          org_name: string
-          partner_id: string
-          status: string
-        }[]
-      }
+      [_ in never]: never
     }
     Enums: {
       app_stage:

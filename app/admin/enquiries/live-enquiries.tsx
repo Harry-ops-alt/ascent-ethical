@@ -9,7 +9,7 @@ import { addEnquiry, updateEnquiry } from "./actions";
 export type LeadRow = {
   id: string; name: string; email: string | null; phone: string | null; org: string | null; about: string | null; source: string;
   code: string | null; partnerId: string | null; jurisdiction: string | null; talk: string | null; status: string; notes: string | null;
-  staffNotes: string | null; assignedTo: string | null; lostReason: string | null; consultationAt: string | null; createdAt: string; updatedAt: string;
+  staffNotes: string | null; organisationId: string | null; assignedTo: string | null; lostReason: string | null; consultationAt: string | null; createdAt: string; updatedAt: string;
 };
 type Partner = { id: string; name: string; code: string; active: boolean };
 type Opt = { value: string; label: string };
@@ -66,7 +66,7 @@ function Detail({ e, partners, staff, canEdit, canSetPartner }: { e: LeadRow; pa
         <div className="flex gap-3.5 items-center min-w-0"><Avatar name={e.org || e.name} color={colourFor(e.org || e.name)} size={48} /><div className="min-w-0"><h2 className="text-xl font-semibold">{e.org || e.name}</h2><p className="text-sm text-muted">{e.name} · {sourceLabels[e.source] ?? e.source} · {fmt(e.createdAt, true)}</p></div></div>
         <div className="flex flex-wrap gap-2 items-center">
           {canEdit ? <Select aria-label="Stage" value={e.status} onChange={(ev) => { if (ev.target.value === "lost") setLosing(true); else save({ status: ev.target.value }); }} options={leadStatuses.map((s) => ({ value: s.value, label: s.label }))} className="!h-10 !w-auto" disabled={pending} /> : <Chip tone={toneFor(e.status)} dot>{statusLabel(e.status)}</Chip>}
-          <button type="button" disabled title="Arrives in Sprint 3" className="h-10 px-4 rounded-[10px] bg-navy/40 text-white text-sm font-semibold cursor-not-allowed">Convert to application</button>
+          {canEdit && <a href={`/admin/applications/new?enquiry=${e.id}`} className="h-10 px-4 rounded-[10px] bg-navy text-white text-sm font-semibold inline-flex items-center">{e.organisationId ? "Open application →" : "Convert to application →"}</a>}
         </div>
       </div>
       {losing && (

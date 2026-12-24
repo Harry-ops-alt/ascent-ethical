@@ -5,9 +5,12 @@ import { ApplicationService } from "@/lib/services";
 import { money, people } from "@/lib/data";
 import { Avatar, Bar, Button, Chip, KeyValue, OpenDot, Panel, Tick } from "@/components/ui";
 import { NoteBox } from "@/components/admin-bits";
+import { hasSupabase } from "@/lib/supabase/env";
+import { LiveOverviewPage } from "./live-overview-page";
 
 export default async function Overview({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (hasSupabase) return <LiveOverviewPage id={id} />;
   const app = ApplicationService.get(id);
   if (!app) notFound();
   const cm = people[app.owner];
