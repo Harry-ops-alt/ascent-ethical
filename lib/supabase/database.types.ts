@@ -536,11 +536,18 @@ export type Database = {
       }
       leads: {
         Row: {
+          about: string | null
+          assigned_to: string | null
+          booking_ref: string | null
+          consultation_at: string | null
           contact_name: string
+          contact_preference: string | null
           created_at: string
+          created_by: string | null
           email: string | null
           id: string
           jurisdiction: Database["public"]["Enums"]["jurisdiction"] | null
+          lost_reason: string | null
           notes: string | null
           org_name: string | null
           organisation_id: string | null
@@ -548,15 +555,24 @@ export type Database = {
           phone: string | null
           referral_code: string | null
           source: string
+          staff_notes: string | null
           status: string
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
+          about?: string | null
+          assigned_to?: string | null
+          booking_ref?: string | null
+          consultation_at?: string | null
           contact_name: string
+          contact_preference?: string | null
           created_at?: string
+          created_by?: string | null
           email?: string | null
           id?: string
           jurisdiction?: Database["public"]["Enums"]["jurisdiction"] | null
+          lost_reason?: string | null
           notes?: string | null
           org_name?: string | null
           organisation_id?: string | null
@@ -564,14 +580,23 @@ export type Database = {
           phone?: string | null
           referral_code?: string | null
           source?: string
+          staff_notes?: string | null
           status?: string
+          updated_at?: string
         }
         Update: {
+          about?: string | null
+          assigned_to?: string | null
+          booking_ref?: string | null
+          consultation_at?: string | null
           contact_name?: string
+          contact_preference?: string | null
           created_at?: string
+          created_by?: string | null
           email?: string | null
           id?: string
           jurisdiction?: Database["public"]["Enums"]["jurisdiction"] | null
+          lost_reason?: string | null
           notes?: string | null
           org_name?: string | null
           organisation_id?: string | null
@@ -579,9 +604,25 @@ export type Database = {
           phone?: string | null
           referral_code?: string | null
           source?: string
+          staff_notes?: string | null
           status?: string
+          updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "leads_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leads_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "leads_organisation_id_fkey"
             columns: ["organisation_id"]
@@ -1409,7 +1450,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      my_referrals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          id: string
+          org_name: string
+          partner_id: string
+          status: string
+        }[]
+      }
     }
     Enums: {
       app_stage:
